@@ -9,7 +9,7 @@
     "test": "ng test",
     "git": "node build.info.js",
     "ui": "ng build ui --watch",
-    "prod": "npm run git && ng build --configuration production --output-path dist"
+    "prod": "npm run git && ng build --configuration production --output-path dist 2>&1"
   },
   "private": true,
   "packageManager": "npm@12.2.3",
@@ -47,5 +47,8 @@
     "prettier": "^3.9.9",
     "typescript": "~6.0.3",
     "vitest": "^5.0.0"
+  },
+  "allowScripts": {
+    "admin-lte@3.1.0": true
   }
 }

@@ -52,7 +52,9 @@
               "highcharts",
               "pc-bootstrap4-datetimepicker",
               "jquery",
-              "bootstrap"
+              "bootstrap",
+              "moment",
+              "bs-custom-file-input"
             ]
           },
           "configurations": {

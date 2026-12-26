@@ -69,6 +69,9 @@
             <goals>
               <goal>npm</goal>
             </goals>
+            <configuration>
+              <arguments>install --loglevel=error</arguments>
+            </configuration>
           </execution>
           <execution>
             <id>npm run build</id>
@@ -76,7 +79,7 @@
               <goal>npm</goal>
             </goals>
             <configuration>
-              <arguments>run prod</arguments>
+              <arguments>run prod --loglevel=error</arguments>
             </configuration>
           </execution>
         </executions>
