@@ -12,13 +12,13 @@ import {
   OnInit,
   Optional,
   Output,
-  SimpleChanges
+  SimpleChanges,
 } from '@angular/core';
 import {
   ControlValueAccessor,
   NG_VALIDATORS,
   NG_VALUE_ACCESSOR,
-  UntypedFormControl
+  UntypedFormControl,
 } from '@angular/forms';
 import 'pc-bootstrap4-datetimepicker';
 import {
@@ -28,7 +28,7 @@ import {
   HideEventObject,
   OptionsBase,
   SetOptions,
-  UpdateEventObject
+  UpdateEventObject,
 } from 'pc-bootstrap4-datetimepicker';
 import $ from 'jquery';
 import { faCalendarAlt } from '@fortawesome/free-solid-svg-icons';
@@ -36,13 +36,13 @@ import { faCalendarAlt } from '@fortawesome/free-solid-svg-icons';
 export const VALUE_ACCESSOR: any = {
   provide: NG_VALUE_ACCESSOR,
   useExisting: forwardRef(() => DateTimePickerComponent),
-  multi: true
+  multi: true,
 };
 
 export const VALIDATOR: any = {
   provide: NG_VALIDATORS,
   useExisting: forwardRef(() => DateTimePickerComponent),
-  multi: true
+  multi: true,
 };
 
 @Component({
@@ -51,7 +51,7 @@ export const VALIDATOR: any = {
   styleUrls: ['./datetimepicker.component.scss'],
   providers: [VALUE_ACCESSOR, VALIDATOR],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class DateTimePickerComponent implements OnInit, OnChanges, OnDestroy, ControlValueAccessor {
   @Input() options: SetOptions;
@@ -77,7 +77,7 @@ export class DateTimePickerComponent implements OnInit, OnChanges, OnDestroy, Co
     private el: ElementRef,
     @Optional()
     @Inject(new InjectionToken<OptionsBase>('Manually constructed OptionsBase'))
-    private defaults: OptionsBase
+    private defaults: OptionsBase,
   ) {}
 
   ngOnInit() {
@@ -120,8 +120,8 @@ export class DateTimePickerComponent implements OnInit, OnChanges, OnDestroy, Co
       ? null
       : {
           dateParseError: {
-            valid: false
-          }
+            valid: false,
+          },
         };
   }
 

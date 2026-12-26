@@ -16,5 +16,5 @@ export const api = {
   getUser: `/api/v1/users/`,
 
   // POST
-  postImport: '/api/v1/import'
+  postImport: '/api/v1/import',
 };

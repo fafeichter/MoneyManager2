@@ -10,6 +10,10 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Currency;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Getter
 @Setter
 @NoArgsConstructor

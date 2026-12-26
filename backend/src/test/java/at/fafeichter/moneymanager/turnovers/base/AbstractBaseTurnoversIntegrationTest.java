@@ -8,6 +8,10 @@ import java.util.Comparator;
 
 import static java.util.Comparator.*;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 public class AbstractBaseTurnoversIntegrationTest extends AbstractIntegrationTest {
 
 	protected static final Integer TWO_K_18 = 2018;

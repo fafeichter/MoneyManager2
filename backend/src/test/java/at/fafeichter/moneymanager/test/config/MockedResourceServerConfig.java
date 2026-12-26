@@ -4,9 +4,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Profile;
+import org.springframework.core.io.Resource;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 
+import java.io.IOException;
 import java.security.KeyFactory;
 import java.security.NoSuchAlgorithmException;
 import java.security.interfaces.RSAPublicKey;
@@ -16,21 +18,22 @@ import java.util.Base64;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 @Profile("test")
 @TestConfiguration
 public class MockedResourceServerConfig {
 
-	@Value("#{T(at.fafeichter.moneymanager.util.ResourceReader).readFileToString('classpath:jwt/public_key.txt')}")
-	private String publicKeyPEM;
+	@Value("classpath:jwt/public_key.txt")
+	private Resource publicKey;
 
 	@Bean
-	public JwtDecoder jwtDecoder() throws NoSuchAlgorithmException, InvalidKeySpecException {
-		byte[] encoded = Base64.getDecoder().decode(publicKeyPEM);
+	public JwtDecoder jwtDecoder() throws IOException, NoSuchAlgorithmException, InvalidKeySpecException {
+		byte[] encoded = Base64.getMimeDecoder().decode(publicKey.getContentAsByteArray());
 		KeyFactory keyFactory = KeyFactory.getInstance("RSA");
 		X509EncodedKeySpec keySpec = new X509EncodedKeySpec(encoded);
-		RSAPublicKey publicKey = (RSAPublicKey) keyFactory.generatePublic(keySpec);
+		RSAPublicKey rsaPublicKey = (RSAPublicKey) keyFactory.generatePublic(keySpec);
 
-		return NimbusJwtDecoder.withPublicKey(publicKey).build();
+		return NimbusJwtDecoder.withPublicKey(rsaPublicKey).build();
 	}
 }

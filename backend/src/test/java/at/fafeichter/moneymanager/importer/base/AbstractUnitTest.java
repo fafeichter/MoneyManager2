@@ -8,15 +8,19 @@ import java.time.Month;
 import java.util.Arrays;
 import java.util.List;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 public class AbstractUnitTest {
 
-	protected final int ELBA_IMPORT_EXPECTED_COUNT_IMPORTED = 23;
-	protected final int ELBA_IMPORT_EXPECTED_COUNT_EXCEPTIONS = 9;
-	protected final int ELBA_IMPORT_EXPECTED_COUNT_DUPLICATES = 2;
+	protected static final int ELBA_IMPORT_EXPECTED_COUNT_IMPORTED = 23;
+	protected static final int ELBA_IMPORT_EXPECTED_COUNT_EXCEPTIONS = 9;
+	protected static final int ELBA_IMPORT_EXPECTED_COUNT_DUPLICATES = 2;
 
-	protected final int ELBA_IMPORT_EXPECTED_COUNT_PARSED = ELBA_IMPORT_EXPECTED_COUNT_IMPORTED + ELBA_IMPORT_EXPECTED_COUNT_EXCEPTIONS + ELBA_IMPORT_EXPECTED_COUNT_DUPLICATES;
+	protected static final int ELBA_IMPORT_EXPECTED_COUNT_PARSED = ELBA_IMPORT_EXPECTED_COUNT_IMPORTED + ELBA_IMPORT_EXPECTED_COUNT_EXCEPTIONS + ELBA_IMPORT_EXPECTED_COUNT_DUPLICATES;
 
-	protected final List<ImportExceptionEntity> TEST_IMPORT_EXCEPTIONS = Arrays.asList(
+	protected final List<ImportExceptionEntity> testImportExceptions = Arrays.asList(
 		new ImportExceptionEntity()
 			.setValue("Übertrag"),
 		new ImportExceptionEntity()
@@ -24,7 +28,7 @@ public class AbstractUnitTest {
 		new ImportExceptionEntity()
 			.setValue("Zahlungsreferenz: Übertrag"));
 
-	protected final List<TurnoverEntity> TEST_TURNOVERS = Arrays.asList(
+	protected final List<TurnoverEntity> testTurnovers = Arrays.asList(
 		new TurnoverEntity()
 			.setDescription("Verwendungszweck: CAFE LINDENHOF LINZ 4020 Zahlungsreferenz: POS 4,60 AT K2 28.02. 08:24 Kartenzahlung mit Kartenfolge-Nr.: 2")
 			.setDate(LocalDate.of(2025, Month.MARCH, 3))

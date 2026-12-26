@@ -14,6 +14,11 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 /**
  * REST-Controller für den Import der Umsätze aus ELBA.
  */
+
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @RestController
 @RequestMapping("/api/v1")
 public class ElbaImportController {

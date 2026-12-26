@@ -25,7 +25,7 @@ import { UiModule } from '../../projects/ui/src/lib/ui.module';
 import {
   HighchartsChartComponent,
   provideHighcharts,
-  providePartialHighcharts
+  providePartialHighcharts,
 } from 'highcharts-angular';
 
 @NgModule({
@@ -46,7 +46,7 @@ import {
     StatisticsMonthPickerComponent,
     StatisticsYearComponent,
     StatisticsTotalComponent,
-    StatisticsDetailsComponent
+    StatisticsDetailsComponent,
   ],
   imports: [
     BrowserModule,
@@ -55,15 +55,15 @@ import {
     ReactiveFormsModule,
     FormsModule,
     UiModule,
-    HighchartsChartComponent
+    HighchartsChartComponent,
   ],
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideHighcharts(),
     providePartialHighcharts({
-      modules: () => [import('highcharts/esm/modules/no-data-to-display')]
-    })
+      modules: () => [import('highcharts/esm/modules/no-data-to-display')],
+    }),
   ],
-  bootstrap: [App]
+  bootstrap: [App],
 })
 export class AppModule {}

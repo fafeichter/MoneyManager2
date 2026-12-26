@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core
   templateUrl: './small-box-icon.component.html',
   styleUrls: ['./small-box-icon.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class SmallBoxIconComponent implements OnInit {
   @Input()

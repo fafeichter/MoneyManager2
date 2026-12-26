@@ -9,14 +9,14 @@ import { DescriptionField } from '../models/description-field';
 import { DescriptionFieldService } from './description-field.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TurnoversService {
   private appUrl = environment.appUrl;
 
   constructor(
     private http: HttpClient,
-    private descriptionFieldService: DescriptionFieldService
+    private descriptionFieldService: DescriptionFieldService,
   ) {}
 
   /**
@@ -25,7 +25,7 @@ export class TurnoversService {
   loadTurnoversOfMonth(
     year: number = new Date().getFullYear(),
     month: number = new Date().getMonth() + 1,
-    type: string = ''
+    type = '',
   ): Observable<Turnover[]> {
     const params = new HttpParams()
       .set('year', String(year))
@@ -40,8 +40,8 @@ export class TurnoversService {
    */
   loadTurnoversOfYear(
     year: number = new Date().getFullYear(),
-    type: string = '',
-    order: string = ''
+    type = '',
+    order = '',
   ): Observable<Turnover[]> {
     const params = new HttpParams().set('year', String(year)).set('type', type).set('order', order);
 
@@ -51,7 +51,7 @@ export class TurnoversService {
   /**
    * Liefert alle Umsätze.
    */
-  loadAllTurnovers(type: string = '', order: string = ''): Observable<Turnover[]> {
+  loadAllTurnovers(type = '', order = ''): Observable<Turnover[]> {
     const params = new HttpParams().set('type', type).set('order', order);
 
     return this.http.get<Turnover[]>(this.appUrl + api.getAllTurnovers, { params });
@@ -62,7 +62,7 @@ export class TurnoversService {
 
     const regex = this.descriptionFieldService.createRegexForGroupingTurnoverDescription(
       turnover,
-      descriptionFields
+      descriptionFields,
     );
     const descriptions = turnover.description.split(regex);
 
@@ -124,9 +124,9 @@ export class TurnoversService {
   }
 
   loadTurnoversMonthSum(
-    incoming: boolean = true,
+    incoming = true,
     month: number = new Date().getMonth(),
-    year: number = new Date().getFullYear()
+    year: number = new Date().getFullYear(),
   ): Observable<number> {
     const params = new HttpParams()
       .set('month', String(month))
@@ -137,18 +137,18 @@ export class TurnoversService {
   }
 
   loadTurnoversYearSummary(
-    year: number = new Date().getFullYear()
+    year: number = new Date().getFullYear(),
   ): Observable<TurnoverMonthSummary[]> {
     const params = new HttpParams().set('year', String(year));
 
     return this.http.get<TurnoverMonthSummary[]>(this.appUrl + api.getTurnoverYearSummary, {
-      params
+      params,
     });
   }
 
   loadTurnoversYearSum(
-    incoming: boolean = true,
-    year: number = new Date().getFullYear()
+    incoming = true,
+    year: number = new Date().getFullYear(),
   ): Observable<number> {
     const params = new HttpParams()
       .set('year', String(year))
@@ -157,7 +157,7 @@ export class TurnoversService {
     return this.http.get<number>(this.appUrl + api.getTurnoverYearSum, { params });
   }
 
-  loadTurnoversTotalSum(incoming: boolean = true): Observable<number> {
+  loadTurnoversTotalSum(incoming = true): Observable<number> {
     const params = new HttpParams().set('type', incoming ? 'incoming' : 'outgoing');
 
     return this.http.get<number>(this.appUrl + api.getTurnoverTotalSum, { params });

@@ -16,6 +16,9 @@ import java.io.IOException;
 
 /**
  * {@link HttpMessageConverter} für HTTP-Requests, die CSV-Daten aus ELBA enthalten.
+ *
+ * @author Fabian Feichter
+ * @since 26.12.2026
  */
 public class ElbaCsvMessageConverter extends AbstractHttpMessageConverter<ElbaTurnoversDto> {
 

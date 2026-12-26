@@ -8,7 +8,7 @@ import { DateFormatting } from '../../../environments/global/environment.formatt
   selector: 'app-footer',
   templateUrl: './footer.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class FooterComponent implements OnInit {
   production: boolean;

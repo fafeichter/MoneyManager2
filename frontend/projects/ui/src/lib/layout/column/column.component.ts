@@ -4,7 +4,7 @@ import {
   ElementRef,
   Input,
   OnInit,
-  Renderer2
+  Renderer2,
 } from '@angular/core';
 
 @Component({
@@ -12,7 +12,7 @@ import {
   templateUrl: './column.component.html',
   styleUrls: ['./column.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class ColumnComponent implements OnInit {
   @Input()
@@ -23,13 +23,13 @@ export class ColumnComponent implements OnInit {
 
   constructor(
     private el: ElementRef,
-    private r: Renderer2
+    private r: Renderer2,
   ) {}
 
   ngOnInit(): void {
     this.r.addClass(
       this.el.nativeElement,
-      'col-' + (this.device != null ? this.device + '-' : '') + this.width
+      'col-' + (this.device != null ? this.device + '-' : '') + this.width,
     );
   }
 }

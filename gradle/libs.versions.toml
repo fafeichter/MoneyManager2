@@ -1,0 +1,20 @@
+[versions]
+java = "25"
+spring-boot = "4.2.1"
+spring-dependency-management = "1.1.7"
+graalvm-native = "1.1.21"
+node-gradle = "7.1.0"
+opencsv = "5.12.0"
+modelmapper = "3.2.8"
+checkstyle = "14.5.0"
+jacoco = "0.8.14"
+
+[libraries]
+opencsv = { module = "com.opencsv:opencsv", version.ref = "opencsv" }
+modelmapper = { module = "org.modelmapper:modelmapper", version.ref = "modelmapper" }
+
+[plugins]
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+spring-dependency-management = { id = "io.spring.dependency-management", version.ref = "spring-dependency-management" }
+graalvm-native = { id = "org.graalvm.buildtools.native", version.ref = "graalvm-native" }
+node-gradle = { id = "com.github.node-gradle.node", version.ref = "node-gradle" }

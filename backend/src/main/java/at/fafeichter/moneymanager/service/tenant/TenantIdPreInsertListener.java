@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 @Component
 @RequiredArgsConstructor
@@ -25,10 +26,10 @@ public class TenantIdPreInsertListener implements PreInsertEventListener {
 		Object[] state = event.getState();
 		String[] properties = event.getPersister().getPropertyNames();
 
-		for (int i = 0; i < properties.length; i++) {
-			if (properties[i].equals("tenantId")) {
+		for (int index = 0; index < properties.length; index++) {
+			if (properties[index].equals("tenantId")) {
 				String tenantId = tenantContext.getTenantId();
-				state[i] = tenantId;
+				state[index] = tenantId;
 				entity.setTenantId(tenantId);
 				break;
 			}

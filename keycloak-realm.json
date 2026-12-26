@@ -483,7 +483,7 @@
 			"emailVerified": true,
 			"attributes": {
 				"profileImageUrl": [
-					"http://localhost:4200/assets/img/fabian.jpg"
+					"http://localhost:4200/assets/images/fabian.jpg"
 				]
 			},
 			"enabled": true,
@@ -516,7 +516,7 @@
 			"emailVerified": true,
 			"attributes": {
 				"profileImageUrl": [
-					"http://localhost:4200/assets/img/reparieren-statt-wegwerfen.jpg"
+					"http://localhost:4200/assets/images/reparieren-statt-wegwerfen.jpg"
 				]
 			},
 			"enabled": true,

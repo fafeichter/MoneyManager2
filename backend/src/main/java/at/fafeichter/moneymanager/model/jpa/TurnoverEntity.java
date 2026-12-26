@@ -116,6 +116,11 @@ import static jakarta.persistence.GenerationType.IDENTITY;
 		resultSetMapping = "TurnoverYearStatisticResult"
 	)
 })
+
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @EntityListeners(DescriptionPreInsertUpdateListener.class)
 public class TurnoverEntity extends BaseEntity {
 
@@ -133,12 +138,12 @@ public class TurnoverEntity extends BaseEntity {
 	private Double amount;
 
 	@Override
-	public boolean equals(Object o) {
-		if (this == o) return true;
+	public boolean equals(Object other) {
+		if (this == other) return true;
 
-		if (o == null || getClass() != o.getClass()) return false;
+		if (other == null || getClass() != other.getClass()) return false;
 
-		TurnoverEntity that = (TurnoverEntity) o;
+		TurnoverEntity that = (TurnoverEntity) other;
 
 		return id.equals(that.id);
 	}

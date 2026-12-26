@@ -11,6 +11,10 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.List;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Repository
 public interface TurnoverRepository extends GenericQueryRepository<TurnoverEntity, Integer> {
 

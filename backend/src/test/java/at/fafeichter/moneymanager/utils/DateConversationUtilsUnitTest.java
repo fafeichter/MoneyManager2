@@ -10,6 +10,10 @@ import static at.fafeichter.moneymanager.util.DateConversationUtils.localDateTim
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @DisplayName("Date conversation utils")
 public class DateConversationUtilsUnitTest {
 

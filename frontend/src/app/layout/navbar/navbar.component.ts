@@ -8,23 +8,23 @@ import { OidcSecurityService } from 'angular-auth-oidc-client';
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class NavbarComponent implements OnInit {
   searchForm: UntypedFormGroup;
   firstName: string;
   lastName: string;
-  imageSrc = '/img/fabian.jpg';
+  imageSrc = '/images/fabian.jpg';
 
   constructor(
     private formBuilder: UntypedFormBuilder,
     private oidcSecurityService: OidcSecurityService,
-    private authenticationService: AuthService
+    private authenticationService: AuthService,
   ) {}
 
   ngOnInit(): void {
     this.searchForm = this.formBuilder.group({
-      search: ['', Validators.required]
+      search: ['', Validators.required],
     });
 
     const user = this.authenticationService.currentUserValue;

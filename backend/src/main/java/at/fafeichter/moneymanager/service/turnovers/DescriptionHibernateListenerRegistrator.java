@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 @Component
 @RequiredArgsConstructor

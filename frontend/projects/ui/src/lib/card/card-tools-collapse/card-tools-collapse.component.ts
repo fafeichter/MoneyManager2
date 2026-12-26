@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core
   templateUrl: './card-tools-collapse.component.html',
   styleUrls: ['./card-tools-collapse.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class CardToolsCollapseComponent implements OnInit {
   @Input()

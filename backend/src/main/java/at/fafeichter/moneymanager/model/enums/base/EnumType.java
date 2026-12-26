@@ -5,6 +5,10 @@ import org.springframework.util.StringUtils;
 
 import java.util.Arrays;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 public interface EnumType {
 
 	/**

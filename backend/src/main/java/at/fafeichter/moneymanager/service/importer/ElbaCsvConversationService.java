@@ -26,6 +26,11 @@ import static java.time.format.ResolverStyle.STRICT;
 /**
  * Service für das Parsen der CSV-Daten aus ELBA.
  */
+
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Service
 @Slf4j
 public class ElbaCsvConversationService {
@@ -53,12 +58,12 @@ public class ElbaCsvConversationService {
 		List<String[]> rows;
 		try (CSVReader reader = new CSVReaderBuilder(new InputStreamReader(input)).withCSVParser(parser).build()) {
 			rows = reader.readAll();
-		} catch (CsvException | IOException e) {
+		} catch (CsvException | IOException exception) {
 			String errorMessage = "Fehler beim Einlesen der CSV-Daten";
 
-			log.error(errorMessage, e);
+			log.error(errorMessage, exception);
 
-			throw new IOException(errorMessage, e);
+			throw new IOException(errorMessage, exception);
 		}
 
 		if (rows != null) {

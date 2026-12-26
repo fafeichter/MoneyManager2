@@ -6,7 +6,7 @@ import { api } from '../../environments/global/environment.api';
 import { YearStatistic } from '../models/year-statistic';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class StatisticsService {
   private appUrl = environment.appUrl;

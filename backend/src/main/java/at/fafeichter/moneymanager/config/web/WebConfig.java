@@ -8,6 +8,10 @@ import org.springframework.http.converter.HttpMessageConverter;
 
 import static at.fafeichter.moneymanager.util.CustomMediaType.APPLICATION_CSV;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Configuration
 public class WebConfig {
 

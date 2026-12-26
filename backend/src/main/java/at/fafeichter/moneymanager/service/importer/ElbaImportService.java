@@ -21,6 +21,11 @@ import static org.apache.commons.lang3.StringUtils.normalizeSpace;
 /**
  * Service für den Import der Umsätze aus ELBA.
  */
+
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Service
 @NoArgsConstructor
 public class ElbaImportService {

@@ -4,7 +4,7 @@ import {
   EventEmitter,
   Input,
   OnInit,
-  Output
+  Output,
 } from '@angular/core';
 import { UntypedFormGroup } from '@angular/forms';
 import { Data } from '@angular/router';
@@ -14,7 +14,7 @@ import { Data } from '@angular/router';
   templateUrl: './form.component.html',
   styleUrls: ['./form.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class FormComponent implements OnInit {
   @Input()

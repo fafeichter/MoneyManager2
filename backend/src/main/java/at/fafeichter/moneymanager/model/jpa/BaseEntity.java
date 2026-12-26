@@ -15,6 +15,10 @@ import org.hibernate.annotations.ParamDef;
 
 import java.time.LocalDateTime;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Getter
 @Setter
 @Accessors(chain = true)

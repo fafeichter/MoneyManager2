@@ -5,7 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Turnover } from '../models/turnover';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ImportTodoService {
   private appUrl = environment.appUrl;
@@ -20,7 +20,7 @@ export class ImportTodoService {
     const urlParams = { year: String(now.getFullYear()), month: String(now.getMonth() + 1) };
 
     return this.http.get<Turnover[]>(this.appUrl + api.getAllTurnoversOfMonth, {
-      params: urlParams
+      params: urlParams,
     });
   }
 }

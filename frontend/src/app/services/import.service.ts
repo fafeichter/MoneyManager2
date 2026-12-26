@@ -6,7 +6,7 @@ import { ImportSummary } from '../models/import-summary';
 import { Observable } from 'rxjs';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ImportService {
   private appUrl = environment.appUrl;
@@ -20,7 +20,7 @@ export class ImportService {
    */
   import(csvData: string | ArrayBuffer): Observable<ImportSummary> {
     const headers = new HttpHeaders({
-      'Content-Type': 'text/csv'
+      'Content-Type': 'text/csv',
     });
 
     return this.http.post<ImportSummary>(this.appUrl + api.postImport, csvData, { headers });

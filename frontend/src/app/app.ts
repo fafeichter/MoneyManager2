@@ -5,7 +5,7 @@ import { AfterViewChecked, ChangeDetectionStrategy, Component } from '@angular/c
   templateUrl: './app.html',
   standalone: false,
   changeDetection: ChangeDetectionStrategy.Eager,
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App implements AfterViewChecked {
   ngAfterViewChecked(): void {

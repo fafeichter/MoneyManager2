@@ -4,7 +4,7 @@ import {
   ElementRef,
   OnDestroy,
   OnInit,
-  ViewChild
+  ViewChild,
 } from '@angular/core';
 import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
@@ -17,23 +17,23 @@ import { interval, Subscription } from 'rxjs';
   templateUrl: './sidebar.component.html',
   styleUrls: ['./sidebar.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class SidebarComponent implements OnInit, OnDestroy {
   elbaGiroAccountUrl = url.elbaGiroAccountUrl;
   phpMyAdminUrl = environment.phpMyAdminUrl;
-  imageLogoSrc = '/img/logo.png';
+  imageLogoSrc = '/images/logo.png';
 
   @ViewChild('statistics') statisticsTreeView: ElementRef;
 
-  showImportTodo: boolean = false;
+  showImportTodo = false;
   todoSubscription: Subscription;
 
   private readonly checkTodoInterval = 10000; // milliseconds
 
   constructor(
     private router: Router,
-    private importTodoService: ImportTodoService
+    private importTodoService: ImportTodoService,
   ) {}
 
   private static closeNavbar() {
@@ -59,7 +59,7 @@ export class SidebarComponent implements OnInit, OnDestroy {
     if (this.statisticsTreeView.nativeElement.classList.contains('menu-open')) {
       (
         document.querySelectorAll(
-          'li.nav-item.has-treeview.menu-open > a'
+          'li.nav-item.has-treeview.menu-open > a',
         ) as NodeListOf<HTMLElement>
       ).forEach((element) => element.click());
     }

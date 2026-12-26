@@ -7,6 +7,10 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.Date;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 public class DateConversationUtils {
 
 	/**

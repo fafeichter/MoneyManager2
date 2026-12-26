@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, HostBinding, OnInit } from '@angula
   templateUrl: './info-box-number.component.html',
   styleUrls: ['./info-box-number.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class InfoBoxNumberComponent implements OnInit {
   @HostBinding('className')

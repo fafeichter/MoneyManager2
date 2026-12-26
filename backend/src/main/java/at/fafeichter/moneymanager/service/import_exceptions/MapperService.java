@@ -10,6 +10,10 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Service("ImportExceptionMapperService")
 public class MapperService {
 

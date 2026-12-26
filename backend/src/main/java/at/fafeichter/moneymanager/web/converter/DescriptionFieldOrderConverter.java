@@ -4,6 +4,10 @@ import at.fafeichter.moneymanager.model.enums.description_fields.DescriptionFiel
 
 import java.beans.PropertyEditorSupport;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 public class DescriptionFieldOrderConverter extends PropertyEditorSupport {
 
 	/**

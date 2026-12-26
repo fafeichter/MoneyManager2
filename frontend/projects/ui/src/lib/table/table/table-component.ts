@@ -10,7 +10,7 @@ import {
   OnInit,
   Output,
   QueryList,
-  TemplateRef
+  TemplateRef,
 } from '@angular/core';
 
 import { Header } from '../table-header/table-header.component';
@@ -22,7 +22,7 @@ import { TableHeaderTemplateDirective } from '../template/table-header-template.
   templateUrl: './table.component.html',
   styleUrls: ['./table.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class TableComponent implements OnInit, AfterContentInit {
   @Output() rowClick: EventEmitter<MouseEvent> = new EventEmitter<MouseEvent>();
@@ -47,7 +47,7 @@ export class TableComponent implements OnInit, AfterContentInit {
 
   constructor(
     public zone: NgZone,
-    public cd: ChangeDetectorRef
+    public cd: ChangeDetectorRef,
   ) {}
 
   private _headerTemplates: TemplateRef<any>[] = [];
@@ -99,7 +99,7 @@ export class TableComponent implements OnInit, AfterContentInit {
       table: true,
       'table-hover': this.hover,
       'table-striped': this.striped,
-      dataTable: this.isDataTable
+      dataTable: this.isDataTable,
     };
   }
 

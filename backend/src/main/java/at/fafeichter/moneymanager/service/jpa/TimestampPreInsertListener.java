@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 @Component
 @RequiredArgsConstructor
@@ -25,10 +26,10 @@ public class TimestampPreInsertListener implements PreInsertEventListener {
 		Object[] state = event.getState();
 		String[] properties = event.getPersister().getPropertyNames();
 
-		for (int i = 0; i < properties.length; i++) {
-			if (properties[i].equals("createdAt")) {
+		for (int index = 0; index < properties.length; index++) {
+			if (properties[index].equals("createdAt")) {
 				LocalDateTime now = LocalDateTime.now();
-				state[i] = now;
+				state[index] = now;
 				entity.setCreatedAt(now);
 				break;
 			}

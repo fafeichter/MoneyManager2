@@ -5,10 +5,12 @@ import at.fafeichter.moneymanager.test.TestTenant;
 import at.fafeichter.moneymanager.test.TestTenantContextHolder;
 import at.fafeichter.moneymanager.test.TestTenantSwitcher;
 import at.fafeichter.moneymanager.test.config.MockedResourceServerConfig;
+import at.fafeichter.moneymanager.test.config.TestcontainersConfiguration;
 import lombok.NonNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Import;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -31,9 +33,16 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @ActiveProfiles("test")
 @Sql("/sql/truncate-tables.sql")
-@Import(MockedResourceServerConfig.class)
+@Import({
+	MockedResourceServerConfig.class,
+	TestcontainersConfiguration.class
+})
 public abstract class AbstractIntegrationTest extends AbstractUnitTest {
 
 	@Autowired
@@ -313,7 +322,9 @@ public abstract class AbstractIntegrationTest extends AbstractUnitTest {
 		if (body != null && contentType != null) {
 			request.contentType(contentType);
 
-			if (contentType.equals(MediaType.APPLICATION_JSON_VALUE)) {
+			if (body instanceof Resource resource) {
+				request.content(resource.getContentAsByteArray());
+			} else if (contentType.equals(MediaType.APPLICATION_JSON_VALUE)) {
 				request.content(objectMapper.writeValueAsBytes(body));
 			} else {
 				request.content(body.toString());

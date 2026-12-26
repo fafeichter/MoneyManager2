@@ -9,7 +9,7 @@ import { Header } from '../../../../projects/ui/src/lib/table/table-header/table
   templateUrl: './description-fields.component.html',
   styleUrls: ['./description-fields.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class DescriptionFieldsComponent implements OnInit {
   descriptionFields: DescriptionField[] = [];
@@ -21,7 +21,7 @@ export class DescriptionFieldsComponent implements OnInit {
 
   constructor(
     private descriptionFieldService: DescriptionFieldService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
@@ -48,7 +48,7 @@ export class DescriptionFieldsComponent implements OnInit {
     this.headers = [
       { classes: ['sorting_desc'] },
       { classes: ['sorting'] },
-      { classes: ['sorting'] }
+      { classes: ['sorting'] },
     ];
   }
 
@@ -57,7 +57,7 @@ export class DescriptionFieldsComponent implements OnInit {
     $('#table').DataTable({
       paging: false,
       searching: false,
-      info: false
+      info: false,
     });
   }
 }

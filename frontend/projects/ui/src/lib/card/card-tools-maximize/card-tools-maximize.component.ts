@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core
   templateUrl: './card-tools-maximize.component.html',
   styleUrls: ['./card-tools-maximize.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class CardToolsMaximizeComponent implements OnInit {
   @Input()

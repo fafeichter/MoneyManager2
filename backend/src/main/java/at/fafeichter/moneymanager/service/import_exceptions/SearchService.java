@@ -11,6 +11,10 @@ import java.util.List;
 
 import static at.fafeichter.moneymanager.model.enums.import_exceptions.ImportExceptionOrder.BY_VALUE_ASC;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Service("ImportExceptionSearchService")
 public class SearchService {
 

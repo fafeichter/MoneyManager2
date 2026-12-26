@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
   templateUrl: './info-box-content.component.html',
   styleUrls: ['./info-box-content.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class InfoBoxContentComponent implements OnInit {
   constructor() {}

@@ -21,7 +21,7 @@ const outgoingsId = 'outgoings';
   templateUrl: './statistics-total.component.html',
   styleUrls: ['./statistics-total.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class StatisticsTotalComponent implements OnInit {
   from: string;
@@ -37,16 +37,16 @@ export class StatisticsTotalComponent implements OnInit {
   chartOptions: Highcharts.Options = {
     chart: {
       type: 'pie',
-      height: chartHeight
+      height: chartHeight,
     },
     accessibility: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: 'Distribution of Incomings/Outgoing'
+      text: 'Distribution of Incomings/Outgoing',
     },
     subtitle: {
-      text: '(in percentage)'
+      text: '(in percentage)',
     },
     colors: [green, red],
     plotOptions: {
@@ -74,15 +74,15 @@ export class StatisticsTotalComponent implements OnInit {
           useHTML: true,
           style: {
             fontSize: '12px',
-            fontWeight: ''
-          }
-        }
+            fontWeight: '',
+          },
+        },
       },
       pie: {
         showInLegend: true,
         cursor: 'pointer',
         dataLabels: {
-          enabled: true
+          enabled: true,
         },
         colors: [green, red],
         events: {
@@ -92,36 +92,36 @@ export class StatisticsTotalComponent implements OnInit {
             const type = event.point.options.id === incomingsId ? 'incoming' : 'outgoing';
 
             this.router.navigate([url], { queryParams: { category: 'total', type } });
-          }
-        }
-      }
+          },
+        },
+      },
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     tooltip: {
       headerFormat: '{point.percentage:,.2f} %',
       style: {
         fontSize: '11px',
-        fontWeight: 'bold'
+        fontWeight: 'bold',
       },
       pointFormat: '',
       shared: true,
-      useHTML: true
+      useHTML: true,
     },
-    series: [{}]
+    series: [{}],
   };
 
   constructor(
     public router: Router,
     private turnoversService: TurnoversService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {
     Highcharts.setOptions({
       lang: {
         decimalPoint: '.',
-        thousandsSep: ','
-      }
+        thousandsSep: ',',
+      },
     });
   }
 
@@ -145,7 +145,7 @@ export class StatisticsTotalComponent implements OnInit {
     forkJoin({
       incomings: this.turnoversService.loadTurnoversTotalSum(true),
       outgoings: this.turnoversService.loadTurnoversTotalSum(false),
-      years: this.turnoversService.loadAllYears()
+      years: this.turnoversService.loadAllYears(),
     })
       .pipe(
         switchMap(({ incomings, outgoings, years }) => {
@@ -163,15 +163,15 @@ export class StatisticsTotalComponent implements OnInit {
             firstMonths: this.turnoversService.loadAllMonthsOfYear(firstYear),
             lastMonths: this.turnoversService.loadAllMonthsOfYear(lastYear),
             firstYear: of(firstYear),
-            lastYear: of(lastYear)
+            lastYear: of(lastYear),
           });
-        })
+        }),
       )
       .subscribe(({ firstMonths, lastMonths, firstYear, lastYear }) => {
         // 3. Format the date range
         this.from = moment(`${firstMonths[0]}/${firstYear}`, 'M/YYYY').format('MMM YYYY');
         this.to = moment(`${lastMonths[lastMonths.length - 1]}/${lastYear}`, 'M/YYYY').format(
-          'MMM YYYY'
+          'MMM YYYY',
         );
         this.cdr.detectChanges();
       });
@@ -212,7 +212,7 @@ export class StatisticsTotalComponent implements OnInit {
       this.rendererText = this.chart.renderer.text(text, x, 25).css({
         fontSize: '18px',
         color: this.difference !== undefined ? (isDifferencePositive ? green : red) : gray,
-        border: '1px'
+        border: '1px',
       });
 
       const bbox = this.rendererText.add().getBBox();
@@ -221,7 +221,7 @@ export class StatisticsTotalComponent implements OnInit {
         .rect(x - 5, bbox.y - 5, bbox.width + 10, bbox.height + 5, 5)
         .attr({
           stroke: 'gray',
-          'stroke-width': 0.5
+          'stroke-width': 0.5,
         });
 
       this.rendererRect.add();
@@ -229,19 +229,19 @@ export class StatisticsTotalComponent implements OnInit {
   }
 
   private updateChartData(incomings: number, outgoings: number) {
-    let data = [
+    const data = [
       {
         id: incomingsId,
         name: 'Incomings',
         y: incomings,
-        url: '/statistics/total/details'
+        url: '/statistics/total/details',
       },
       {
         id: outgoingsId,
         name: 'Outgoings',
         y: -outgoings,
-        url: '/statistics/total/details'
-      }
+        url: '/statistics/total/details',
+      },
     ];
 
     this.chart.hideLoading();
@@ -249,9 +249,9 @@ export class StatisticsTotalComponent implements OnInit {
     this.chart.update({
       series: [
         {
-          data
-        }
-      ]
+          data,
+        },
+      ],
     });
   }
 }

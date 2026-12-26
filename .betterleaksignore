@@ -1,0 +1,33 @@
+# Betterleaks v2 ignore file: one SHA-256 per exact secret value, independent of rule, path and commit.
+# Add an entry: printf '%s' "$VALUE" | betterleaks fingerprint
+# Usage: betterleaks git . --ignore-file .betterleaksignore
+
+# --- Not secrets ---
+
+# keycloak-realm.json: Keycloak object IDs (UUIDs), not key material
+# ID in users/credentials (password)
+9dce065acd0e63f9299948bf8235696c036b4375042db42e7c0651803a22ebbb
+# ID in users/credentials (password)
+c9e43516c583c2f8215e7f365db23910becb90ce6f3ed775c02cef8df759d523
+# ID in components/org.keycloak.keys.KeyProvider (rsa-enc-generated)
+061da4cedaec9f19b4bd68a1edcf92510fbfcfd922e880828f6a5d3dacec0479
+# ID in authenticationFlows (Account verification options)
+13be4c01eeec828d1fee960da344dd920b0206a23ad2e28e8c9982ea5d78d734
+# ID in authenticatorConfig (browser-conditional-credential)
+398003f2db709254316806bec1db209a1cfafc2c19b1aead7c2f42774565dc7d
+
+# --- Test tokens of the local Keycloak (localhost); never use its keys in production ---
+
+# backend/src/test/resources/jwt/jwt_default.txt
+66a4464b1b102b2796adf1170a681d2c8d61658f64c5dda055522372d2f022df
+# backend/src/test/resources/jwt/jwt_other.txt
+c913777cb84f3991487237c8ab4a10ee962f3adbbef2e8ecbf518048aa2bd053
+
+# --- Local development defaults (compose.yaml on localhost); never use these values in production ---
+
+# KEYCLOAK_DATABASE_PASSWORD (.env)
+d63f4a0cdaab52726d1ce895e4ac8c3507049e617b0a97d0a0af508bdad34a8d
+# KEYCLOAK_ADMIN_PASSWORD (.env)
+8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918
+# MYSQL_PASSWORD (.env, formerly application-dev.yml)
+6d70ad8bde709d40f6ac1fe48248ac276eda403d5a5519959dfd3da93c04da12

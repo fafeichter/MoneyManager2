@@ -3,6 +3,10 @@ package at.fafeichter.moneymanager.web.converter;
 import java.beans.PropertyEditorSupport;
 import java.time.Month;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 public class MonthConverter extends PropertyEditorSupport {
 
 	/**
@@ -15,8 +19,8 @@ public class MonthConverter extends PropertyEditorSupport {
 	public void setAsText(String text) throws IllegalArgumentException {
 		try {
 			setValue(Month.of(Integer.parseInt(text)));
-		} catch (Exception e) {
-			throw new IllegalArgumentException(String.format("Ungültiger Wert: %s", text), e);
+		} catch (Exception exception) {
+			throw new IllegalArgumentException(String.format("Ungültiger Wert: %s", text), exception);
 		}
 	}
 }

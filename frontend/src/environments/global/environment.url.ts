@@ -4,5 +4,5 @@ const elbaBaseUrl = 'https://mein.elba.raiffeisen.at';
 export const url = {
   githubRepoUrl,
   elbaGiroAccountUrl: elbaBaseUrl + '/bankingws-widgetsystem/meine-produkte/dashboard',
-  githubBranchBaseUrl: githubRepoUrl + '/tree/'
+  githubBranchBaseUrl: githubRepoUrl + '/tree/',
 };

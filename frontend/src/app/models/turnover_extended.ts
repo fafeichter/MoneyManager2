@@ -8,7 +8,7 @@ export class TurnoverExtended extends Turnover {
     description: string,
     date: Date,
     amount: number,
-    descriptionGroups: Map<string, string[]>
+    descriptionGroups: Map<string, string[]>,
   ) {
     super(id, description, date, amount);
     this.descriptionGroups = descriptionGroups;

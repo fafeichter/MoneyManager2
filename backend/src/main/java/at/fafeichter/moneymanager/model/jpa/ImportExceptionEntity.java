@@ -9,6 +9,10 @@ import lombok.experimental.Accessors;
 
 import static jakarta.persistence.GenerationType.IDENTITY;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Getter
 @Setter
 @NoArgsConstructor
@@ -26,11 +30,11 @@ public class ImportExceptionEntity extends BaseEntity {
 	private String value;
 
 	@Override
-	public boolean equals(Object o) {
-		if (this == o) return true;
-		if (o == null || getClass() != o.getClass()) return false;
+	public boolean equals(Object other) {
+		if (this == other) return true;
+		if (other == null || getClass() != other.getClass()) return false;
 
-		ImportExceptionEntity that = (ImportExceptionEntity) o;
+		ImportExceptionEntity that = (ImportExceptionEntity) other;
 
 		return id.equals(that.id);
 	}

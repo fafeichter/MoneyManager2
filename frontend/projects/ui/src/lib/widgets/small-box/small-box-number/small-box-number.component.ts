@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core
   templateUrl: './small-box-number.component.html',
   styleUrls: ['./small-box-number.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class SmallBoxNumberComponent implements OnInit {
   @Input()

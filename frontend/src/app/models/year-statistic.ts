@@ -14,7 +14,7 @@ export class YearStatistic {
     avgIncomingsPerMonth: number,
     countTurnovers: number,
     avgProfitPerMonth: number,
-    monthlyOutgoingsGoal: number
+    monthlyOutgoingsGoal: number,
   ) {
     this.avgOutgoingsPerMonth = avgOutgoingsPerMonth;
     this.avgOutgoingsPercentageDiffToMonthlyGoal = avgOutgoingsPercentageDiffToMonthlyGoal;

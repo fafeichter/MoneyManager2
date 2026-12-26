@@ -32,6 +32,10 @@ import java.util.stream.Collectors;
 
 import static org.springframework.http.HttpStatus.*;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @ControllerAdvice
 @RestController
 public class RestApiExceptionHandler extends ResponseEntityExceptionHandler {
@@ -73,7 +77,7 @@ public class RestApiExceptionHandler extends ResponseEntityExceptionHandler {
 
 			errors.setErrors(exception.getConstraintViolations()
 				.stream()
-				.map(p -> new ErrorDto(getFieldFromPath(p.getPropertyPath()), p.getMessage()))
+				.map(violation -> new ErrorDto(getFieldFromPath(violation.getPropertyPath()), violation.getMessage()))
 				.collect(Collectors.toList()));
 		}
 
@@ -170,13 +174,13 @@ public class RestApiExceptionHandler extends ResponseEntityExceptionHandler {
 
 			errors.setErrors(idFieldErrors
 				.stream()
-				.map(p -> new ErrorDto(p.getField(), p.getDefaultMessage()))
+				.map(fieldError -> new ErrorDto(fieldError.getField(), fieldError.getDefaultMessage()))
 				.collect(Collectors.toList()));
 		} else {
 			errors.setErrors(exception.getBindingResult()
 				.getFieldErrors()
 				.stream()
-				.map(p -> new ErrorDto(p.getField(), p.getDefaultMessage()))
+				.map(fieldError -> new ErrorDto(fieldError.getField(), fieldError.getDefaultMessage()))
 				.collect(Collectors.toList()));
 		}
 

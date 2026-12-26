@@ -19,6 +19,10 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.springframework.http.HttpStatus.NOT_FOUND;
 import static org.springframework.http.HttpStatus.OK;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Sql({"/sql/truncate-tables.sql", "/sql/insert-description-fields.sql"})

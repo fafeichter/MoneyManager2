@@ -10,6 +10,10 @@ import lombok.experimental.Accessors;
 
 import java.time.LocalDateTime;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Getter
 @Setter
 @NoArgsConstructor

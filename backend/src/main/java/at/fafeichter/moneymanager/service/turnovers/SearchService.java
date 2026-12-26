@@ -24,6 +24,10 @@ import static at.fafeichter.moneymanager.model.enums.turnovers.TurnoverOrder.BY_
 import static at.fafeichter.moneymanager.model.enums.turnovers.TurnoverType.INCOMING;
 import static at.fafeichter.moneymanager.model.enums.turnovers.TurnoverType.OUTGOING;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Service("TurnoversSearchService")
 @RequiredArgsConstructor
 public class SearchService {

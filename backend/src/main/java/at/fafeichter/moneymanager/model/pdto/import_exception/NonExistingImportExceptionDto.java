@@ -6,6 +6,10 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.experimental.Accessors;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Getter
 @Setter
 @NoArgsConstructor

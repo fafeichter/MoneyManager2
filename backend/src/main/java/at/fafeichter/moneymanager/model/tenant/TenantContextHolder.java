@@ -9,6 +9,10 @@ import org.springframework.stereotype.Component;
 
 import static org.springframework.web.context.WebApplicationContext.SCOPE_REQUEST;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Component
 @Scope(value = SCOPE_REQUEST, proxyMode = ScopedProxyMode.TARGET_CLASS)
 @Getter

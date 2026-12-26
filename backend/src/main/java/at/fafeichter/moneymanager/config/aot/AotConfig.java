@@ -9,6 +9,10 @@ import org.springframework.aot.hint.annotation.RegisterReflectionForBinding;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Configuration
 @Profile("native")
 @RegisterReflectionForBinding({

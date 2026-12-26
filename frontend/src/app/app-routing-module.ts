@@ -21,131 +21,131 @@ const routes: Routes = [
       {
         path: '',
         redirectTo: 'dashboard',
-        pathMatch: 'full'
+        pathMatch: 'full',
       },
       {
         path: 'dashboard',
         component: DashboardComponent,
         data: {
-          title: 'Dashboard'
-        }
+          title: 'Dashboard',
+        },
       },
       {
         path: 'statistics',
         redirectTo: 'statistics/month',
-        pathMatch: 'full'
+        pathMatch: 'full',
       },
       {
         path: 'statistics',
         data: {
-          title: 'Statistics'
+          title: 'Statistics',
         },
         children: [
           {
             path: 'month',
             data: {
-              title: 'Month'
+              title: 'Month',
             },
             children: [
               {
                 path: '',
                 component: StatisticsMonthComponent,
                 data: {
-                  childRoot: true
-                }
+                  childRoot: true,
+                },
               },
               {
                 path: 'details',
                 component: StatisticsDetailsComponent,
                 data: {
-                  title: 'Details'
-                }
-              }
-            ]
+                  title: 'Details',
+                },
+              },
+            ],
           },
           {
             path: 'year',
             data: {
-              title: 'Year'
+              title: 'Year',
             },
             children: [
               {
                 path: '',
                 component: StatisticsYearComponent,
                 data: {
-                  childRoot: true
-                }
+                  childRoot: true,
+                },
               },
               {
                 path: 'details',
                 component: StatisticsDetailsComponent,
                 data: {
-                  title: 'Details'
-                }
-              }
-            ]
+                  title: 'Details',
+                },
+              },
+            ],
           },
           {
             path: 'total',
             data: {
-              title: 'Total'
+              title: 'Total',
             },
             children: [
               {
                 path: '',
                 component: StatisticsTotalComponent,
                 data: {
-                  childRoot: true
-                }
+                  childRoot: true,
+                },
               },
               {
                 path: 'details',
                 component: StatisticsDetailsComponent,
                 data: {
-                  title: 'Details'
-                }
-              }
-            ]
-          }
-        ]
+                  title: 'Details',
+                },
+              },
+            ],
+          },
+        ],
       },
       {
         path: 'turnovers',
         component: TurnoversComponent,
         data: {
-          title: 'Turnovers'
-        }
+          title: 'Turnovers',
+        },
       },
       {
         path: 'import',
         component: ImportComponent,
         data: {
-          title: 'Import'
-        }
+          title: 'Import',
+        },
       },
       {
         path: 'importExceptions',
         component: ImportExceptionsComponent,
         data: {
-          title: 'Import Exceptions'
-        }
+          title: 'Import Exceptions',
+        },
       },
       {
         path: 'descriptionFields',
         component: DescriptionFieldsComponent,
         data: {
-          title: 'Description Fields'
-        }
-      }
+          title: 'Description Fields',
+        },
+      },
     ],
     data: {
-      title: 'Home'
-    }
-  }
+      title: 'Home',
+    },
+  },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
 export class AppRoutingModule {}

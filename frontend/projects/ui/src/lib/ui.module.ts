@@ -89,7 +89,7 @@ import { DescriptionPercentageComponent } from './layout/description/description
     DescriptionBlockComponent,
     DescriptionHeaderComponent,
     DescriptionTextComponent,
-    DescriptionPercentageComponent
+    DescriptionPercentageComponent,
   ],
   imports: [CommonModule, ReactiveFormsModule, RouterModule, FontAwesomeModule],
   exports: [
@@ -131,7 +131,7 @@ import { DescriptionPercentageComponent } from './layout/description/description
     DescriptionBlockComponent,
     DescriptionHeaderComponent,
     DescriptionTextComponent,
-    DescriptionPercentageComponent
-  ]
+    DescriptionPercentageComponent,
+  ],
 })
 export class UiModule {}

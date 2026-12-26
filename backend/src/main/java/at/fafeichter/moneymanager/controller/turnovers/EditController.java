@@ -13,6 +13,10 @@ import org.springframework.web.bind.annotation.*;
 
 import static org.springframework.http.HttpStatus.OK;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @RestController
 @RequestMapping("/api/v1")
 @Validated

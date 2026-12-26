@@ -22,7 +22,7 @@ const outgoingsId = 'outgoings';
   templateUrl: './statistics-year.component.html',
   styleUrls: ['./statistics-year.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class StatisticsYearComponent implements OnInit {
   options = {
@@ -32,8 +32,8 @@ export class StatisticsYearComponent implements OnInit {
     showTodayButton: true,
     useCurrent: true,
     icons: {
-      today: 'fas fa-crosshairs'
-    }
+      today: 'fas fa-crosshairs',
+    },
   };
 
   difference: number;
@@ -45,17 +45,17 @@ export class StatisticsYearComponent implements OnInit {
   chartOptions: Highcharts.Options = {
     chart: {
       type: 'pie',
-      height: chartHeight
+      height: chartHeight,
     },
     accessibility: {
-      enabled: false
+      enabled: false,
     },
 
     title: {
-      text: 'Distribution of Incomings/Outgoing'
+      text: 'Distribution of Incomings/Outgoing',
     },
     subtitle: {
-      text: '(in percentage)'
+      text: '(in percentage)',
     },
     colors: [green, red],
     plotOptions: {
@@ -83,15 +83,15 @@ export class StatisticsYearComponent implements OnInit {
           useHTML: true,
           style: {
             fontSize: '12px',
-            fontWeight: ''
-          }
-        }
+            fontWeight: '',
+          },
+        },
       },
       pie: {
         showInLegend: true,
         cursor: 'pointer',
         dataLabels: {
-          enabled: true
+          enabled: true,
         },
         colors: [green, red],
         events: {
@@ -103,23 +103,23 @@ export class StatisticsYearComponent implements OnInit {
             const year = event.point.options.year;
 
             this.router.navigate([url], { queryParams: { category: 'year', type, year } });
-          }
-        }
-      }
+          },
+        },
+      },
     },
     credits: {
-      enabled: false
+      enabled: false,
     },
     tooltip: {
       headerFormat: '{point.percentage:,.2f} %',
       style: {
         fontSize: '11px',
-        fontWeight: 'bold'
+        fontWeight: 'bold',
       },
       pointFormat: '',
       shared: true,
-      useHTML: true
-    }
+      useHTML: true,
+    },
   };
   // Holds the selected date
   year$ = new BehaviorSubject<number | null>(null);
@@ -129,13 +129,13 @@ export class StatisticsYearComponent implements OnInit {
   constructor(
     public router: Router,
     private route: ActivatedRoute,
-    private turnoversService: TurnoversService
+    private turnoversService: TurnoversService,
   ) {
     Highcharts.setOptions({
       lang: {
         decimalPoint: '.',
-        thousandsSep: ','
-      }
+        thousandsSep: ',',
+      },
     });
   }
 
@@ -146,7 +146,7 @@ export class StatisticsYearComponent implements OnInit {
       this.router.navigate(['.'], {
         queryParamsHandling: 'merge',
         relativeTo: this.route,
-        queryParams: { year: moment().year() }
+        queryParams: { year: moment().year() },
       });
     }
 
@@ -181,7 +181,7 @@ export class StatisticsYearComponent implements OnInit {
 
     forkJoin([
       this.turnoversService.loadTurnoversYearSum(true, year),
-      this.turnoversService.loadTurnoversYearSum(false, year)
+      this.turnoversService.loadTurnoversYearSum(false, year),
     ]).subscribe((responseList) => {
       const hasYearTurnovers = responseList[0] !== null || responseList[1] !== null;
       let data = [];
@@ -193,15 +193,15 @@ export class StatisticsYearComponent implements OnInit {
             name: 'Incomings',
             y: responseList[0],
             url: '/statistics/year/details',
-            year: year
+            year: year,
           },
           {
             id: outgoingsId,
             name: 'Outgoings',
             y: -responseList[1],
             url: '/statistics/year/details',
-            year: year
-          }
+            year: year,
+          },
         ];
       }
 
@@ -212,12 +212,12 @@ export class StatisticsYearComponent implements OnInit {
           series: [
             {
               type: 'pie',
-              data
-            }
-          ]
+              data,
+            },
+          ],
         },
         true,
-        true
+        true,
       );
 
       this.loadDifference(year);
@@ -259,7 +259,7 @@ export class StatisticsYearComponent implements OnInit {
       this.rendererText = this.chart.renderer.text(text, x, 25).css({
         fontSize: '18px',
         color: this.difference !== undefined ? (isDifferencePositive ? green : red) : gray,
-        border: '1px'
+        border: '1px',
       });
 
       const bbox = this.rendererText.add().getBBox();
@@ -268,7 +268,7 @@ export class StatisticsYearComponent implements OnInit {
         .rect(x - 5, bbox.y - 5, bbox.width + 10, bbox.height + 5, 5)
         .attr({
           stroke: 'gray',
-          'stroke-width': 0.5
+          'stroke-width': 0.5,
         });
 
       this.rendererRect.add();
@@ -279,14 +279,14 @@ export class StatisticsYearComponent implements OnInit {
     this.router.navigate(['.'], {
       queryParamsHandling: 'merge',
       relativeTo: this.route,
-      queryParams: { year }
+      queryParams: { year },
     });
   }
 
   private loadDifference(year: number) {
     forkJoin([
       this.turnoversService.loadTurnoversYearSum(true, year),
-      this.turnoversService.loadTurnoversYearSum(false, year)
+      this.turnoversService.loadTurnoversYearSum(false, year),
     ]).subscribe((responseList) => {
       const hasYearTurnovers = responseList[0] !== null || responseList[1] !== null;
 

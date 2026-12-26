@@ -6,5 +6,5 @@ export const environment = {
   appUrl: 'http://localhost:8080',
   iamUrl: 'http://localhost:8000',
   phpMyAdminUrl:
-    'http://localhost/phpmyadmin/index.php?route=/table/export&db=moneymanager2&table=turnovers&single_table=true'
+    'http://localhost/phpmyadmin/index.php?route=/table/export&db=moneymanager2&table=turnovers&single_table=true',
 };

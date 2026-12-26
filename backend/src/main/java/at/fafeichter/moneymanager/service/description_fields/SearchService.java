@@ -11,6 +11,10 @@ import java.util.List;
 
 import static at.fafeichter.moneymanager.model.enums.description_fields.DescriptionFieldOrder.BY_VALUE_ASC;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Service("DescriptionFieldsSearchService")
 public class SearchService {
 

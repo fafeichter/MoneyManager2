@@ -7,7 +7,7 @@ const buildInfo = {
   commit: git.short(),
   commitLong: git.long(),
   tag: git.tag(),
-  isTagDirty: git.isTagDirty()
+  isTagDirty: git.isTagDirty(),
 };
 const ts = 'export const buildInfo = ' + JSON.stringify(buildInfo, null, 2) + ';';
 

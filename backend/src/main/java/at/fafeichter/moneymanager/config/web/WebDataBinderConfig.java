@@ -12,6 +12,10 @@ import org.springframework.web.bind.annotation.InitBinder;
 
 import java.time.Month;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @ControllerAdvice
 public class WebDataBinderConfig {
 

@@ -1,6 +1,9 @@
 spring:
   main:
     banner-mode: 'off'
+  docker:
+    compose:
+      enabled: false
   datasource:
     url: "<must be set via environment variable>"
     username: "<must be set via environment variable>"

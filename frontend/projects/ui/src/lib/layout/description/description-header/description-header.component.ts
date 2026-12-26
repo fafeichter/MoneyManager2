@@ -4,7 +4,7 @@ import {
   ElementRef,
   Input,
   OnInit,
-  Renderer2
+  Renderer2,
 } from '@angular/core';
 
 @Component({
@@ -12,7 +12,7 @@ import {
   templateUrl: './description-header.component.html',
   styleUrls: ['./description-header.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class DescriptionHeaderComponent implements OnInit {
   @Input()
@@ -20,7 +20,7 @@ export class DescriptionHeaderComponent implements OnInit {
 
   constructor(
     private el: ElementRef,
-    private r: Renderer2
+    private r: Renderer2,
   ) {}
 
   ngOnInit(): void {

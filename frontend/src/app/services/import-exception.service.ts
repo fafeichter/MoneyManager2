@@ -6,7 +6,7 @@ import { Observable } from 'rxjs';
 import { ImportException } from '../models/import-exception';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class ImportExceptionService {
   private appUrl = environment.appUrl;

@@ -4,7 +4,7 @@ import {
   ElementRef,
   Input,
   OnInit,
-  Renderer2
+  Renderer2,
 } from '@angular/core';
 
 @Component({
@@ -12,7 +12,7 @@ import {
   templateUrl: './card-tools.component.html',
   styleUrls: ['./card-tools.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class CardToolsComponent implements OnInit {
   @Input()
@@ -20,7 +20,7 @@ export class CardToolsComponent implements OnInit {
 
   constructor(
     private el: ElementRef,
-    private r: Renderer2
+    private r: Renderer2,
   ) {}
 
   ngOnInit(): void {

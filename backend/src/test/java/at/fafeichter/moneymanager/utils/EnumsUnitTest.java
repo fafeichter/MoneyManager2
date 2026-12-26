@@ -15,6 +15,10 @@ import static at.fafeichter.moneymanager.model.enums.turnovers.TurnoverType.OUTG
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @ExtendWith(SpringExtension.class)
 @DisplayName("Enums")
 public class EnumsUnitTest {

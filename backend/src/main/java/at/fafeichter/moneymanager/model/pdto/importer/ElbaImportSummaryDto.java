@@ -8,6 +8,10 @@ import lombok.experimental.Accessors;
 
 import java.io.Serializable;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Getter
 @Setter
 @NoArgsConstructor

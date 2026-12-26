@@ -33,6 +33,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.anyIterable;
 import static org.mockito.Mockito.when;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @ExtendWith(MockitoExtension.class)
 @MockitoSettings(strictness = Strictness.LENIENT)
 @DisplayName("Services")
@@ -63,8 +67,8 @@ public class ServicesUnitTest extends AbstractUnitTest {
 
 		ArrayList<TurnoverEntity> mockedResult = new ArrayList<>(nCopies(ELBA_IMPORT_EXPECTED_COUNT_IMPORTED, new TurnoverEntity()));
 
-		when(importExceptionRepository.findAll()).thenReturn(TEST_IMPORT_EXCEPTIONS);
-		when(turnoverRepository.findAll()).thenReturn(TEST_TURNOVERS);
+		when(importExceptionRepository.findAll()).thenReturn(testImportExceptions);
+		when(turnoverRepository.findAll()).thenReturn(testTurnovers);
 		when(turnoverRepository.saveAll(anyIterable())).thenReturn(mockedResult);
 
 		elbaTurnoversDto = elbaCsvConversationService.parseCsv(testCsv.getInputStream());

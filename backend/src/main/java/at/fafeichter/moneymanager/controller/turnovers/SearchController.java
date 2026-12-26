@@ -21,6 +21,10 @@ import java.util.List;
 
 import static org.springframework.http.HttpStatus.OK;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @RestController("TurnoversSearchController")
 @RequestMapping("/api/v1")
 @Validated

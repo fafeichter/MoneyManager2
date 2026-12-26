@@ -6,6 +6,10 @@ import org.springframework.stereotype.Component;
 
 import java.util.Objects;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Component
 public class NotZeroValidator implements ConstraintValidator<NotZero, Double> {
 

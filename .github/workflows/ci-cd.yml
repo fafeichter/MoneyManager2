@@ -6,6 +6,15 @@ on:
       - main
   workflow_dispatch:
 
+concurrency:
+  group: ci-cd-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  JAVA_VERSION: '25'
+  NODE_VERSION: '26.15.1'
+  IMAGE_NAME: moneymanager
+
 jobs:
   build:
     name: Build application
@@ -13,14 +22,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-      - name: Setup Java
-        uses: actions/setup-java@v6
+      - name: Setup GraalVM
+        uses: graalvm/setup-graalvm@v1
         with:
-          distribution: temurin
-          java-version: '25'
-          cache: 'maven'
-      - name: Build with Maven
-        run: mvn -T 1.5C -B package -Dstyle.color=always -DskipTests=true
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'graalvm'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build with Gradle
+        run: ./gradlew build testClasses -x test -x npmTest -x checkstyleMain -x checkstyleTest -x npmLint
       - name: Upload Angular build output
         uses: actions/upload-artifact@v7
         with:
@@ -28,30 +44,112 @@ jobs:
           path: frontend/dist/browser/
           retention-days: 1
 
-  test:
-    name: Run tests
-    needs: [ build ]
+  code-style-backend:
+    name: Validate backend code style
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-      - name: Setup Java
-        uses: actions/setup-java@v6
+      - name: Setup GraalVM
+        uses: graalvm/setup-graalvm@v1
         with:
-          distribution: temurin
-          java-version: '25'
-          cache: 'maven'
-      - name: Run the Maven verify phase
-        run: mvn -T 1.5C --batch-mode verify --fail-at-end -Dstyle.color=always -DskipFrontendBuild=true
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'graalvm'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Run Checkstyle
+        run: ./gradlew :backend:checkstyleMain :backend:checkstyleTest
+
+  code-style-frontend:
+    name: Validate frontend code style
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup GraalVM
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'graalvm'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Lint frontend (ESLint)
+        run: ./gradlew :frontend:npmLint
+
+  test-backend:
+    name: Run backend tests
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup GraalVM
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'graalvm'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Run backend tests
+        run: ./gradlew :backend:test
       - name: Publish test report
         if: success() || failure()
         uses: ScalableCapital/action-surefire-report@v2
+        with:
+          check_name: Backend tests
+          report_paths: 'backend/build/test-results/test/TEST-*.xml'
+      - name: Upload backend coverage report
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-coverage-report
+          path: backend/build/reports/jacoco/test/html/
+          retention-days: 7
 
-  artifact:
-    name: Create artifact
-    needs: [ test ]
+  test-frontend:
+    name: Run frontend tests
     runs-on: ubuntu-26.04
-    environment: Production
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup GraalVM
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: 'graalvm'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Run frontend tests
+        run: ./gradlew :frontend:npmTest
+      - name: Publish test report
+        if: success() || failure()
+        uses: ScalableCapital/action-surefire-report@v2
+        with:
+          check_name: Frontend tests
+          report_paths: 'frontend/build/test-results/TEST-*.xml'
+      - name: Upload frontend coverage report
+        if: success() || failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-coverage-report
+          path: frontend/coverage/moneymanager-frontend/
+          retention-days: 1
+
+  build-image:
+    name: Build Docker image
+    needs: [ build ]
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -63,28 +161,115 @@ jobs:
       - name: Setup GraalVM
         uses: graalvm/setup-graalvm@v1
         with:
-          java-version: '25'
+          java-version: ${{ env.JAVA_VERSION }}
           distribution: 'graalvm'
-          cache: 'maven'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Build Docker image
+        run: |
+          ./gradlew :backend:bootBuildImage \
+            -x test \
+            -PskipFrontendBuild=true
+      - name: Save Docker image
+        run: docker save -o ${{ env.IMAGE_NAME }}.tar ${{ env.IMAGE_NAME }}:latest
+      - name: Upload Docker image
+        uses: actions/upload-artifact@v7
+        with:
+          name: docker-image
+          path: ${{ env.IMAGE_NAME }}.tar
+          retention-days: 1
+
+  publish-image:
+    name: Publish Docker image
+    needs: [ build-image, code-style-backend, code-style-frontend, test-backend, test-frontend ]
+    runs-on: ubuntu-26.04
+    environment: Production
+    steps:
       - name: Login to private container registry
         uses: docker/login-action@v4
         with:
           registry: ${{ secrets.DOCKER_REGISTRY_HOST }}
           username: ${{ secrets.DOCKER_REGISTRY_USERNAME }}
           password: ${{ secrets.DOCKER_REGISTRY_PASSWORD }}
-      - name: Build Docker image
-        run: |
-          cd backend
-          export SPRING_PROFILES_ACTIVE=prod,native
-          mvn -T 1.5C -Pnative spring-boot:build-image -DskipTests=true -Dstyle.color=always -DskipFrontendBuild=true -DskipNativeBuild=false
+      - name: Download Docker image
+        uses: actions/download-artifact@v8
+        with:
+          name: docker-image
       - name: Publish Docker image
         run: |
-          docker tag moneymanager:latest ${{ secrets.DOCKER_REGISTRY_HOST }}/moneymanager:latest
-          docker push ${{ secrets.DOCKER_REGISTRY_HOST }}/moneymanager:latest
+          docker load -i ${{ env.IMAGE_NAME }}.tar
+          docker tag ${{ env.IMAGE_NAME }}:latest ${{ secrets.DOCKER_REGISTRY_HOST }}/${{ env.IMAGE_NAME }}:latest
+          docker push ${{ secrets.DOCKER_REGISTRY_HOST }}/${{ env.IMAGE_NAME }}:latest
+
+  publish-coverage:
+    name: Publish coverage reports
+    needs: [ build-image, code-style-backend, code-style-frontend, test-backend, test-frontend ]
+    runs-on: ubuntu-26.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Download backend coverage report
+        uses: actions/download-artifact@v8
+        with:
+          name: backend-coverage-report
+          path: site/backend
+      - name: Download frontend coverage report
+        uses: actions/download-artifact@v8
+        with:
+          name: frontend-coverage-report
+          path: site/frontend
+      - name: Create coverage badges
+        run: |
+          for module in backend frontend; do
+            jq -c --arg label "${module^} coverage" '
+              .total.lines.pct as $pct
+              | {
+                  schemaVersion: 1,
+                  label: $label,
+                  message: "\(($pct * 10 | round) / 10)%",
+                  color: (
+                    if $pct >= 90 then "brightgreen"
+                    elif $pct >= 80 then "green"
+                    elif $pct >= 70 then "yellowgreen"
+                    elif $pct >= 60 then "yellow"
+                    elif $pct >= 50 then "orange"
+                    else "red" end
+                  )
+                }' "site/$module/coverage-summary.json" > "site/$module/badge.json"
+          done
+      - name: Create index page
+        run: |
+          cat > site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>Coverage reports</title>
+          </head>
+          <body>
+            <h1>Coverage reports</h1>
+            <ul>
+              <li><a href="backend/">Backend</a></li>
+              <li><a href="frontend/">Frontend</a></li>
+            </ul>
+          </body>
+          </html>
+          EOF
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
 
   deploy:
-    name: Deploy artifact
-    needs: [ artifact ]
+    name: Deploy Docker image
+    needs: [ publish-image ]
     runs-on: ubuntu-26.04
     environment: Production
     steps:

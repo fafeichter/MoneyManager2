@@ -14,6 +14,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Component
 public class TenantContextInitializerFilter extends OncePerRequestFilter {
 

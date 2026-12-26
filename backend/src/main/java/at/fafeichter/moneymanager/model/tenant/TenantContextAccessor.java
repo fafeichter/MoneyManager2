@@ -4,6 +4,7 @@ import at.fafeichter.moneymanager.config.app.SpringContext;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 public class TenantContextAccessor {
 

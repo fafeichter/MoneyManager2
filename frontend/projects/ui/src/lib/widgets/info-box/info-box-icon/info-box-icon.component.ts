@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, HostBinding, Input, OnInit } from '
   templateUrl: './info-box-icon.component.html',
   styleUrls: ['./info-box-icon.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class InfoBoxIconComponent implements OnInit {
   @HostBinding('className')

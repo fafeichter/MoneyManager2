@@ -14,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import tools.jackson.core.type.TypeReference;
 
@@ -24,17 +25,21 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @SpringBootTest
 @AutoConfigureMockMvc
 @DisplayName("Importer REST API")
 class RestIntegrationTest extends AbstractIntegrationTest {
 
-	private final int ELBA_IMPORT_EXPECTED_COUNT_IMPORTED = 23;
-	private final int ELBA_IMPORT_EXPECTED_COUNT_EXCEPTIONS = 9;
-	private final int ELBA_IMPORT_EXPECTED_COUNT_DUPLICATES = 2;
-	private final int ELBA_IMPORT_EXPECTED_COUNT_IN_DATABASE = ELBA_IMPORT_EXPECTED_COUNT_IMPORTED + ELBA_IMPORT_EXPECTED_COUNT_DUPLICATES;
+	private static final int ELBA_IMPORT_EXPECTED_COUNT_IMPORTED = 23;
+	private static final int ELBA_IMPORT_EXPECTED_COUNT_EXCEPTIONS = 9;
+	private static final int ELBA_IMPORT_EXPECTED_COUNT_DUPLICATES = 2;
+	private static final int ELBA_IMPORT_EXPECTED_COUNT_IN_DATABASE = ELBA_IMPORT_EXPECTED_COUNT_IMPORTED + ELBA_IMPORT_EXPECTED_COUNT_DUPLICATES;
 
-	private final List<ImportExceptionEntity> TEST_IMPORT_EXCEPTIONS = Arrays.asList(
+	private final List<ImportExceptionEntity> testImportExceptions = Arrays.asList(
 		new ImportExceptionEntity()
 			.setValue("Übertrag"),
 		new ImportExceptionEntity()
@@ -42,7 +47,7 @@ class RestIntegrationTest extends AbstractIntegrationTest {
 		new ImportExceptionEntity()
 			.setValue("Zahlungsreferenz: Übertrag"));
 
-	private final List<TurnoverEntity> TEST_TURNOVERS = Arrays.asList(
+	private final List<TurnoverEntity> testTurnovers = Arrays.asList(
 		new TurnoverEntity()
 			.setDescription("Verwendungszweck: CAFE LINDENHOF LINZ 4020 Zahlungsreferenz: POS 4,60 AT K2 28.02. 08:24 Kartenzahlung mit Kartenfolge-Nr.: 2")
 			.setDate(LocalDate.of(2025, Month.MARCH, 3))
@@ -58,14 +63,13 @@ class RestIntegrationTest extends AbstractIntegrationTest {
 	@Autowired
 	private ImportExceptionRepository importExceptionRepository;
 
-	@Value("#{T(at.fafeichter.moneymanager.util.ResourceReader).readFileToString" +
-		"('classpath:elba/meinelba_umsaetze_AT703418000007463519_2025-03.csv')}")
-	private String testCsv;
+	@Value("classpath:elba/meinelba_umsaetze_AT703418000007463519_2025-03.csv")
+	private Resource testCsv;
 
 	@BeforeEach
 	public void init() {
-		turnoverRepository.saveAll(TEST_TURNOVERS);
-		importExceptionRepository.saveAll(TEST_IMPORT_EXCEPTIONS);
+		turnoverRepository.saveAll(testTurnovers);
+		importExceptionRepository.saveAll(testImportExceptions);
 	}
 
 	@Test

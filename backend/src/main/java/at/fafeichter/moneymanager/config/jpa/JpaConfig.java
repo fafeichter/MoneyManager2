@@ -10,12 +10,16 @@ import org.springframework.jdbc.support.DatabaseStartupValidator;
 import javax.sql.DataSource;
 import java.util.stream.Stream;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Configuration
 @EntityScan("at.fafeichter.moneymanager.model.jpa")
 public class
 JpaConfig {
 
-	private final static String VALIDATOR_BEAN_NAME = "databaseStartupValidator";
+	private static final String VALIDATOR_BEAN_NAME = "databaseStartupValidator";
 
 	@Bean(name = VALIDATOR_BEAN_NAME)
 	public DatabaseStartupValidator databaseStartupValidator(DataSource dataSource) {

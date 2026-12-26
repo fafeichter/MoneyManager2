@@ -17,6 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 public abstract class AbstractUnitTest {
 

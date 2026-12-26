@@ -17,7 +17,7 @@ const gray = '#666666';
   templateUrl: './statistics-details.component.html',
   styleUrls: ['./statistics-details.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class StatisticsDetailsComponent implements OnInit {
   type: string;
@@ -34,39 +34,39 @@ export class StatisticsDetailsComponent implements OnInit {
 
   chartOptions: Highcharts.Options = {
     chart: {
-      type: 'bar'
+      type: 'bar',
     },
     accessibility: {
-      enabled: false
+      enabled: false,
     },
 
     subtitle: {
-      text: '(sorted by their value in descending order)'
+      text: '(sorted by their value in descending order)',
     },
     xAxis: {
       labels: {
-        enabled: false
-      }
+        enabled: false,
+      },
     },
     yAxis: {
       min: 0,
       title: {
-        align: 'high'
+        align: 'high',
       },
       labels: {
-        overflow: 'justify'
-      }
+        overflow: 'justify',
+      },
     },
     tooltip: {
       headerFormat: '{point.key}',
       pointFormat: '{point.y:,.2f} €',
       shared: true,
-      useHTML: true
+      useHTML: true,
     },
     plotOptions: {
       bar: {
         dataLabels: {
-          enabled: true
+          enabled: true,
         },
         events: {
           click: (event) => {
@@ -78,8 +78,8 @@ export class StatisticsDetailsComponent implements OnInit {
             const year = event.point.options.year;
 
             this.router.navigate([url], { queryParams: { month, year } });
-          }
-        }
+          },
+        },
       },
       series: {
         cursor: 'pointer',
@@ -87,29 +87,29 @@ export class StatisticsDetailsComponent implements OnInit {
           enabled: true,
           format: '{point.y:,.2f} €',
           style: {
-            fontWeight: 'normal'
-          }
+            fontWeight: 'normal',
+          },
         },
-        turboThreshold: 0
-      }
+        turboThreshold: 0,
+      },
     },
-    series: [{}]
+    series: [{}],
   };
 
   constructor(
     public router: Router,
     private route: ActivatedRoute,
     private turnoversService: TurnoversService,
-    private descriptionFieldService: DescriptionFieldService
+    private descriptionFieldService: DescriptionFieldService,
   ) {
     Highcharts.setOptions({
       lang: {
         decimalPoint: '.',
-        thousandsSep: ','
+        thousandsSep: ',',
       },
       credits: {
-        enabled: false
-      }
+        enabled: false,
+      },
     });
   }
 
@@ -155,7 +155,7 @@ export class StatisticsDetailsComponent implements OnInit {
       this.rendererText = this.chart.renderer.text(text, x, 25).css({
         fontSize: '18px',
         color: this.difference !== null ? (isDifferencePositive ? green : red) : gray,
-        border: '1px'
+        border: '1px',
       });
 
       const bbox = this.rendererText.add().getBBox();
@@ -164,7 +164,7 @@ export class StatisticsDetailsComponent implements OnInit {
         .rect(x - 5, bbox.y - 5, bbox.width + 10, bbox.height + 5, 5)
         .attr({
           stroke: 'gray',
-          'stroke-width': 0.5
+          'stroke-width': 0.5,
         });
 
       this.rendererRect.add();
@@ -176,14 +176,14 @@ export class StatisticsDetailsComponent implements OnInit {
 
     this.chart.update({
       title: {
-        text: isIncoming ? 'Incomings' : 'Outgoings'
+        text: isIncoming ? 'Incomings' : 'Outgoings',
       },
       colors: [isIncoming ? green : red],
       yAxis: {
         title: {
-          text: (isIncoming ? 'Incomings' : 'Outgoings') + ' in €'
-        }
-      }
+          text: (isIncoming ? 'Incomings' : 'Outgoings') + ' in €',
+        },
+      },
     });
 
     this.chart.showLoading();
@@ -195,13 +195,13 @@ export class StatisticsDetailsComponent implements OnInit {
           ? this.turnoversService.loadTurnoversOfYear(
               this.year,
               this.type,
-              this.type === 'incoming' ? 'amount_desc' : 'amount_asc'
+              this.type === 'incoming' ? 'amount_desc' : 'amount_asc',
             )
           : this.turnoversService.loadAllTurnovers(
               this.type,
-              this.type === 'incoming' ? 'amount_desc' : 'amount_asc'
+              this.type === 'incoming' ? 'amount_desc' : 'amount_asc',
             ),
-      this.descriptionFieldService.loadAllDescriptionFields()
+      this.descriptionFieldService.loadAllDescriptionFields(),
     ]).subscribe((responseList) => {
       const categories = [];
       const data = [];
@@ -212,7 +212,7 @@ export class StatisticsDetailsComponent implements OnInit {
         let category = '';
         const descriptionGroups = this.turnoversService.createDescriptionGroups(
           turnover,
-          responseList[1]
+          responseList[1],
         );
 
         const keys = Array.from(descriptionGroups.keys());
@@ -241,7 +241,7 @@ export class StatisticsDetailsComponent implements OnInit {
           y: turnover.amount * (isIncoming ? 1 : -1),
           url: 'turnovers',
           year: date.format('YYYY'),
-          month: date.format('M')
+          month: date.format('M'),
         };
 
         data.push(series);
@@ -250,11 +250,11 @@ export class StatisticsDetailsComponent implements OnInit {
       const calculatedHeight = turnovers.length * 35;
       this.chart.update({
         chart: {
-          height: (calculatedHeight < 170 ? 170 : calculatedHeight) + 'px'
+          height: (calculatedHeight < 170 ? 170 : calculatedHeight) + 'px',
         },
         xAxis: {
-          categories
-        }
+          categories,
+        },
       });
 
       this.chart.hideLoading();
@@ -264,9 +264,9 @@ export class StatisticsDetailsComponent implements OnInit {
           {
             showInLegend: false,
             type: 'bar',
-            data
-          }
-        ]
+            data,
+          },
+        ],
       });
 
       this.loadDifference();
@@ -284,7 +284,7 @@ export class StatisticsDetailsComponent implements OnInit {
       response = this.turnoversService.loadTurnoversMonthSum(
         incoming,
         this.month.month() + 1,
-        this.year
+        this.year,
       );
     } else if (this.category === 'year') {
       response = this.turnoversService.loadTurnoversYearSum(incoming, this.year);

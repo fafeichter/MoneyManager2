@@ -25,6 +25,10 @@ import static org.apache.commons.lang3.StringUtils.normalizeSpace;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.http.HttpStatus.*;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Sql({"/sql/truncate-tables.sql", "/sql/insert-turnovers.sql"})

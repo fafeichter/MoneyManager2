@@ -4,7 +4,7 @@ import {
   ElementRef,
   Input,
   OnInit,
-  Renderer2
+  Renderer2,
 } from '@angular/core';
 
 @Component({
@@ -12,7 +12,7 @@ import {
   templateUrl: './submit-button.component.html',
   styleUrls: ['./submit-button.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class SubmitButtonComponent implements OnInit {
   @Input()
@@ -29,7 +29,7 @@ export class SubmitButtonComponent implements OnInit {
 
   constructor(
     private el: ElementRef,
-    private r: Renderer2
+    private r: Renderer2,
   ) {}
 
   ngOnInit(): void {

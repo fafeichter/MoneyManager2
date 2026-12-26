@@ -1,20 +1,21 @@
 services:
-
   mysql:
     image: mysql:${MYSQL_VERSION}
-    container_name: moneymanager-mysql
-    ports:
-      - "3306:3306"
     environment:
       TZ: ${TIMEZONE}
       LANG: C.UTF-8
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
       MYSQL_USER: ${MYSQL_USER}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - '3306:3306'
     volumes:
       - moneymanager-mysql-data:/var/lib/mysql/
-      - ./mysql:/docker-entrypoint-initdb.d/
+      - ./keycloak-database.sql:/docker-entrypoint-initdb.d/000-keycloak-database.sql:ro
+      - ./mysql/001_schema.sql:/docker-entrypoint-initdb.d/001_schema.sql:ro
+      - ./mysql/002_insert-description-fields.sql:/docker-entrypoint-initdb.d/002_insert-description-fields.sql:ro
+      - ./mysql/003_insert-import-exceptions.sql:/docker-entrypoint-initdb.d/003_insert-import-exceptions.sql:ro
     healthcheck:
       test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u${MYSQL_USER}", "-p${MYSQL_PASSWORD}" ]
       interval: 10s
@@ -41,8 +42,8 @@ services:
       mysql:
         condition: service_healthy
     volumes:
-      - keycloak_data:/opt/keycloak/data
-      - ./keycloak/import:/opt/keycloak/data/import
+      - moneymanager-keycloak-data:/opt/keycloak/data
+      - ./keycloak-realm.json:/opt/keycloak/data/import/money-manager-realm.json
     healthcheck:
       test: [ "CMD-SHELL", "{ printf 'HEAD /health/ready HTTP/1.0\r\n\r\n' >&0; grep 'HTTP/1.0 200'; } 0<>/dev/tcp/localhost/9000" ]
       interval: 10s
@@ -52,5 +53,5 @@ services:
 volumes:
   moneymanager-mysql-data:
     driver: local
-  keycloak_data:
+  moneymanager-keycloak-data:
     driver: local

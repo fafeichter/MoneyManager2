@@ -5,6 +5,10 @@ import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 import org.springframework.stereotype.Component;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Component
 public class DescriptionFieldValidator implements ConstraintValidator<DescriptionFieldId, Integer> {
 

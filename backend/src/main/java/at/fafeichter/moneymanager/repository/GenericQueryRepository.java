@@ -18,6 +18,7 @@ import java.util.function.Function;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 @NoRepositoryBean
 public interface GenericQueryRepository<T, ID> extends JpaRepository<T, ID> {

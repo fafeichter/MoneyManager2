@@ -1,5 +1,9 @@
 package at.fafeichter.moneymanager.util;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 public class StringUtils {
 
 	private static final String NON_ASCII_CHARACTERS_REGEX = "[^\\x00-\\x7F]";

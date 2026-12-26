@@ -5,14 +5,14 @@ import {
   AuthModule,
   DefaultLocalStorageService,
   provideAuth,
-  withAppInitializerAuthCheck
+  withAppInitializerAuthCheck,
 } from 'angular-auth-oidc-client';
 import { environment } from '../../environments/environment';
 import {
   HTTP_INTERCEPTORS,
   provideHttpClient,
   withInterceptorsFromDi,
-  withXhr
+  withXhr,
 } from '@angular/common/http';
 
 @NgModule({
@@ -30,15 +30,15 @@ import {
           useRefreshToken: true,
           renewTimeBeforeTokenExpiresInSeconds: 30,
           autoUserInfo: true,
-          secureRoutes: [`${environment.appUrl}/api/`]
-        }
+          secureRoutes: [`${environment.appUrl}/api/`],
+        },
       },
-      withAppInitializerAuthCheck()
+      withAppInitializerAuthCheck(),
     ),
     { provide: HTTP_INTERCEPTORS, useClass: AuthInterceptor, multi: true },
     provideHttpClient(withXhr(), withInterceptorsFromDi()),
-    { provide: AbstractSecurityStorage, useClass: DefaultLocalStorageService }
+    { provide: AbstractSecurityStorage, useClass: DefaultLocalStorageService },
   ],
-  exports: [AuthModule]
+  exports: [AuthModule],
 })
 export class AuthConfigModule {}

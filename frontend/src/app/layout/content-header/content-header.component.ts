@@ -13,7 +13,7 @@ interface IBreadcrumb {
   templateUrl: './content-header.component.html',
   styleUrls: ['./content-header.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class ContentHeaderComponent {
   public breadcrumbs: IBreadcrumb[] = [];
@@ -22,7 +22,7 @@ export class ContentHeaderComponent {
   constructor(
     private activatedRoute: ActivatedRoute,
     private router: Router,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {
     // subscribe to the NavigationEnd event
     this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
@@ -38,8 +38,8 @@ export class ContentHeaderComponent {
 
   private getBreadcrumbs(
     route: ActivatedRoute,
-    url: string = '',
-    breadcrumbs: IBreadcrumb[] = []
+    url = '',
+    breadcrumbs: IBreadcrumb[] = [],
   ): IBreadcrumb[] {
     const ROUTE_DATA_BREADCRUMB = 'title';
     const ROUTE_DATA_CHILD_ROOT = 'childRoot';
@@ -84,7 +84,7 @@ export class ContentHeaderComponent {
         const breadcrumb: IBreadcrumb = {
           label,
           params: child.snapshot.params,
-          url: url === '' ? '/' : url
+          url: url === '' ? '/' : url,
         };
         breadcrumbs.push(breadcrumb);
       }

@@ -4,6 +4,7 @@ import at.fafeichter.moneymanager.model.tenant.TenantContextHolder;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 public class TestTenantContextHolder extends TenantContextHolder {
 

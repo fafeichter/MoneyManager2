@@ -10,7 +10,7 @@ import BsCustomFileInput from '../../libraries/bs-custom-file-input.library';
   templateUrl: './import.component.html',
   styleUrls: ['./import.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class ImportComponent implements OnInit {
   formGroup: UntypedFormGroup;
@@ -23,7 +23,7 @@ export class ImportComponent implements OnInit {
 
   constructor(
     private formBuilder: UntypedFormBuilder,
-    private importService: ImportService
+    private importService: ImportService,
   ) {}
 
   // convenience getter for easy access to form fields
@@ -33,7 +33,7 @@ export class ImportComponent implements OnInit {
 
   ngOnInit(): void {
     this.formGroup = this.formBuilder.group({
-      csv: ['']
+      csv: [''],
     });
 
     this.fileUploadInitialized = false;
@@ -92,7 +92,7 @@ export class ImportComponent implements OnInit {
           this.loading = false;
 
           alert(err); // todo: in interceptor verschieben
-        }
+        },
       );
     };
   }

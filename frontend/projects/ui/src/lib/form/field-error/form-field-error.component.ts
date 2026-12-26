@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, Input, OnInit } from '@angular/core
   templateUrl: './form-field-error.component.html',
   styleUrls: ['./form-field-error.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class FormFieldErrorComponent implements OnInit {
   @Input()

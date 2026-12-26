@@ -10,7 +10,7 @@ import { take } from 'rxjs/operators';
   templateUrl: './statistics-month.component.html',
   styleUrls: ['./statistics-month.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class StatisticsMonthComponent implements AfterViewInit {
   @ViewChild(StatisticsMonthChartComponent, { static: false })
@@ -25,7 +25,7 @@ export class StatisticsMonthComponent implements AfterViewInit {
 
   constructor(
     private router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {}
 
   ngAfterViewInit(): void {
@@ -50,7 +50,7 @@ export class StatisticsMonthComponent implements AfterViewInit {
     this.router.navigate(['.'], {
       queryParamsHandling: 'merge',
       relativeTo: this.route,
-      queryParams: { year: year }
+      queryParams: { year: year },
     });
   }
 

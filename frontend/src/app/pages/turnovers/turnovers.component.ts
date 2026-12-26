@@ -13,7 +13,7 @@ import moment from 'moment';
   templateUrl: './turnovers.component.html',
   styleUrls: ['./turnovers.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class TurnoversComponent implements OnInit {
   public dateFormatting = DateFormatting;
@@ -31,8 +31,8 @@ export class TurnoversComponent implements OnInit {
     showTodayButton: true,
     useCurrent: true,
     icons: {
-      today: 'fas fa-crosshairs'
-    }
+      today: 'fas fa-crosshairs',
+    },
   };
 
   initialized = false;
@@ -43,7 +43,7 @@ export class TurnoversComponent implements OnInit {
     private route: ActivatedRoute,
     private turnoversService: TurnoversService,
     private descriptionFieldService: DescriptionFieldService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
@@ -60,7 +60,7 @@ export class TurnoversComponent implements OnInit {
     this.headers = [
       { classes: ['w-85'] },
       { classes: ['w-5', 'text-sm-center'] },
-      { classes: ['w-10', 'text-sm-right'] }
+      { classes: ['w-10', 'text-sm-right'] },
     ];
   }
 
@@ -74,7 +74,7 @@ export class TurnoversComponent implements OnInit {
 
     this.router.navigate(['.'], {
       relativeTo: this.route,
-      queryParams: { month, year: this.year }
+      queryParams: { month, year: this.year },
     });
 
     this.initTurnovers(this.year, month);
@@ -101,7 +101,7 @@ export class TurnoversComponent implements OnInit {
       year && month
         ? this.turnoversService.loadTurnoversOfMonth(year, month)
         : this.turnoversService.loadTurnoversOfMonth(),
-      this.descriptionFieldService.loadAllDescriptionFields()
+      this.descriptionFieldService.loadAllDescriptionFields(),
     ]).subscribe((responseList) => {
       responseList[0].forEach((turnover) => {
         this.turnovers.push(
@@ -110,8 +110,8 @@ export class TurnoversComponent implements OnInit {
             turnover.description,
             turnover.date,
             turnover.amount,
-            this.turnoversService.createDescriptionGroups(turnover, responseList[1])
-          )
+            this.turnoversService.createDescriptionGroups(turnover, responseList[1]),
+          ),
         );
       });
 
@@ -137,7 +137,7 @@ export class TurnoversComponent implements OnInit {
       paging: false,
       searching: false,
       info: false,
-      ordering: false
+      ordering: false,
     });
     this.initialized = true;
   }

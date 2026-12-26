@@ -7,7 +7,7 @@ import { DescriptionField } from '../models/description-field';
 import { Turnover } from '../models/turnover';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DescriptionFieldService {
   private appUrl = environment.appUrl;
@@ -23,11 +23,11 @@ export class DescriptionFieldService {
 
   createRegexForGroupingTurnoverDescription(
     turnover: Turnover,
-    descriptionFields: DescriptionField[]
+    descriptionFields: DescriptionField[],
   ): RegExp {
     const descriptionFieldsWithoutObsolete = this.removeOverriddenDescriptionFields(
       turnover,
-      descriptionFields
+      descriptionFields,
     );
 
     let regex = '(?=';
@@ -42,7 +42,7 @@ export class DescriptionFieldService {
 
   private removeOverriddenDescriptionFields(
     turnover: Turnover,
-    descriptionFields: DescriptionField[]
+    descriptionFields: DescriptionField[],
   ): DescriptionField[] {
     let descriptionFieldsAdapted = [...descriptionFields];
 

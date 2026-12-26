@@ -11,6 +11,10 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @RestController("ImportExceptionsSearchController")
 @RequestMapping("/api/v1")
 @Validated

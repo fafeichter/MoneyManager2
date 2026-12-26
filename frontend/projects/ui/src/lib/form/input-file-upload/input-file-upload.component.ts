@@ -6,7 +6,7 @@ import { UntypedFormGroup } from '@angular/forms';
   templateUrl: './input-file-upload.component.html',
   styleUrls: ['./input-file-upload.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class InputFileUploadComponent implements OnInit {
   @Input()

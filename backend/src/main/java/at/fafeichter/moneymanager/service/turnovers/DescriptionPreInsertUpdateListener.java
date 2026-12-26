@@ -11,6 +11,7 @@ import org.springframework.stereotype.Component;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 @Component
 public class DescriptionPreInsertUpdateListener implements PreInsertEventListener, PreUpdateEventListener {
@@ -26,10 +27,10 @@ public class DescriptionPreInsertUpdateListener implements PreInsertEventListene
 		EntityPersister persister = event.getPersister();
 		String[] properties = persister.getPropertyNames();
 
-		for (int i = 0; i < properties.length; i++) {
-			if (properties[i].equals("description")) {
+		for (int index = 0; index < properties.length; index++) {
+			if (properties[index].equals("description")) {
 				String description = StringUtils.normalizeSpace(entity.getDescription());
-				state[i] = description;
+				state[index] = description;
 				entity.setDescription(description);
 				break;
 			}
@@ -48,10 +49,10 @@ public class DescriptionPreInsertUpdateListener implements PreInsertEventListene
 		EntityPersister persister = event.getPersister();
 		String[] properties = persister.getPropertyNames();
 
-		for (int i = 0; i < properties.length; i++) {
-			if (properties[i].equals("description")) {
+		for (int index = 0; index < properties.length; index++) {
+			if (properties[index].equals("description")) {
 				String description = StringUtils.normalizeSpace(entity.getDescription());
-				state[i] = description;
+				state[index] = description;
 				entity.setDescription(description);
 				break;
 			}

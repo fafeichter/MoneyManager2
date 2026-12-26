@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
   templateUrl: './small-box-content.component.html',
   styleUrls: ['./small-box-content.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class SmallBoxContentComponent implements OnInit {
   constructor() {}

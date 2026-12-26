@@ -10,6 +10,7 @@ import java.time.LocalDateTime;
 
 /**
  * @author Fabian Feichter
+ * @since 26.12.2026
  */
 @Component
 @RequiredArgsConstructor
@@ -24,10 +25,10 @@ public class TimestampPreUpdateListener implements PreUpdateEventListener {
 		Object[] state = event.getState();
 		String[] properties = event.getPersister().getPropertyNames();
 
-		for (int i = 0; i < properties.length; i++) {
-			if (properties[i].equals("updatedAt")) {
+		for (int index = 0; index < properties.length; index++) {
+			if (properties[index].equals("updatedAt")) {
 				LocalDateTime now = LocalDateTime.now();
-				state[i] = now;
+				state[index] = now;
 				entity.setUpdatedAt(now);
 				break;
 			}

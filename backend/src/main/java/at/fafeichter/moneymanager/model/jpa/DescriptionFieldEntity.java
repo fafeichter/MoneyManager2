@@ -8,6 +8,10 @@ import lombok.experimental.Accessors;
 
 import static jakarta.persistence.GenerationType.IDENTITY;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @Getter
 @Setter
 @NoArgsConstructor
@@ -27,12 +31,12 @@ public class DescriptionFieldEntity extends BaseEntity {
 	private Integer overrides;
 
 	@Override
-	public boolean equals(Object o) {
-		if (this == o) return true;
+	public boolean equals(Object other) {
+		if (this == other) return true;
 
-		if (o == null || getClass() != o.getClass()) return false;
+		if (other == null || getClass() != other.getClass()) return false;
 
-		DescriptionFieldEntity that = (DescriptionFieldEntity) o;
+		DescriptionFieldEntity that = (DescriptionFieldEntity) other;
 
 		return id.equals(that.id);
 	}

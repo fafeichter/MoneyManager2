@@ -7,7 +7,7 @@ import moment from 'moment';
   templateUrl: './statistics-month-picker.component.html',
   styleUrls: ['./statistics-month-picker.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class StatisticsMonthPickerComponent implements OnInit {
   date: moment.Moment;
@@ -22,13 +22,13 @@ export class StatisticsMonthPickerComponent implements OnInit {
     showTodayButton: true,
     useCurrent: true,
     icons: {
-      today: 'fas fa-crosshairs'
-    }
+      today: 'fas fa-crosshairs',
+    },
   };
 
   constructor(
     public router: Router,
-    private route: ActivatedRoute
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {

@@ -7,6 +7,10 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import java.util.stream.StreamSupport;
 
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 public class CollectionConversationUtils {
 
 	/**

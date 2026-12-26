@@ -14,6 +14,7 @@ import at.fafeichter.moneymanager.service.turnovers.DescriptionHibernateListener
 import at.fafeichter.moneymanager.service.turnovers.DescriptionPreInsertUpdateListener;
 import at.fafeichter.moneymanager.test.TestTenant;
 import at.fafeichter.moneymanager.test.base.AbstractUnitTest;
+import at.fafeichter.moneymanager.test.config.TestcontainersConfiguration;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -41,8 +42,14 @@ import static org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTest
 	TenantHibernateListenerRegistrator.class,
 	TenantIdPreInsertListener.class,
 	DescriptionHibernateListenerRegistrator.class,
-	DescriptionPreInsertUpdateListener.class
+	DescriptionPreInsertUpdateListener.class,
+	TestcontainersConfiguration.class
 })
+
+/**
+ * @author Fabian Feichter
+ * @since 26.12.2026
+ */
 @ActiveProfiles("test")
 @Sql("/sql/truncate-tables.sql")
 @DisplayName("JPA")

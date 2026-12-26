@@ -3,7 +3,7 @@
   ChangeDetectorRef,
   Component,
   OnInit,
-  ViewChild
+  ViewChild,
 } from '@angular/core';
 import { StatisticsMonthChartComponent } from '../statistics/month/chart/statistics-month-chart.component';
 import moment from 'moment';
@@ -14,7 +14,7 @@ import { NULL_VALUE_PLACEHOLDER } from '../../../environments/global/environment
   templateUrl: './dashboard.component.html',
   styleUrls: ['./dashboard.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class DashboardComponent implements OnInit {
   @ViewChild(StatisticsMonthChartComponent, { static: false })
@@ -30,7 +30,7 @@ export class DashboardComponent implements OnInit {
 
   constructor(
     private turnoversService: TurnoversService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit(): void {

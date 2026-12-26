@@ -9,7 +9,7 @@ import { Header } from '../../../../projects/ui/src/lib/table/table-header/table
   templateUrl: './import-exceptions.component.html',
   styleUrls: ['./import-exceptions.component.scss'],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class ImportExceptionsComponent implements OnInit {
   public importExceptions: ImportException[] = [];
@@ -21,7 +21,7 @@ export class ImportExceptionsComponent implements OnInit {
 
   constructor(
     private importExceptionService: ImportExceptionService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {}
 
   ngOnInit() {
@@ -47,7 +47,7 @@ export class ImportExceptionsComponent implements OnInit {
     this.headers = [
       { classes: ['sorting_desc'] },
       { classes: ['sorting'] },
-      { classes: ['sorting'] }
+      { classes: ['sorting'] },
     ];
   }
 
@@ -56,7 +56,7 @@ export class ImportExceptionsComponent implements OnInit {
     $('#table').DataTable({
       paging: false,
       searching: false,
-      info: false
+      info: false,
     });
   }
 }

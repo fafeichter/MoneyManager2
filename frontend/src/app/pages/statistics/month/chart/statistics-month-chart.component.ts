@@ -5,7 +5,7 @@ import {
   EventEmitter,
   Input,
   OnInit,
-  Output
+  Output,
 } from '@angular/core';
 import { TurnoversService } from '../../../../services/turnovers.service';
 import * as Highcharts from 'highcharts';
@@ -36,7 +36,7 @@ const outgoingsId = 'outgoings';
   styleUrls: ['./statistics-month-chart.component.scss'],
   providers: [DecimalPipe],
   changeDetection: ChangeDetectionStrategy.Eager,
-  standalone: false
+  standalone: false,
 })
 export class StatisticsMonthChartComponent implements OnInit {
   @Input()
@@ -68,8 +68,8 @@ export class StatisticsMonthChartComponent implements OnInit {
     showTodayButton: true,
     useCurrent: true,
     icons: {
-      today: 'fas fa-crosshairs'
-    }
+      today: 'fas fa-crosshairs',
+    },
   };
 
   difference: number;
@@ -82,20 +82,20 @@ export class StatisticsMonthChartComponent implements OnInit {
   chartOptions: Highcharts.Options = {
     chart: {
       height: chartHeight,
-      type: 'column'
+      type: 'column',
     },
     accessibility: {
-      enabled: false
+      enabled: false,
     },
     title: {
-      text: 'Incomings/Outgoings'
+      text: 'Incomings/Outgoings',
     },
     subtitle: {
-      text: '(grouped by months)'
+      text: '(grouped by months)',
     },
     credits: {
       text: '',
-      href: '/import'
+      href: '/import',
     },
     colors: [green, red],
     tooltip: {
@@ -193,8 +193,8 @@ export class StatisticsMonthChartComponent implements OnInit {
       useHTML: true,
       style: {
         fontSize: '12px',
-        whiteSpace: 'pre'
-      }
+        whiteSpace: 'pre',
+      },
     },
     xAxis: {
       categories: [
@@ -209,22 +209,22 @@ export class StatisticsMonthChartComponent implements OnInit {
         'Sep',
         'Oct',
         'Nov',
-        'Dec'
+        'Dec',
       ],
-      crosshair: true
+      crosshair: true,
     },
     yAxis: {
       title: {
-        text: 'Sales in €'
+        text: 'Sales in €',
       },
       plotLines: [
         {
           value: 900,
           color: 'grey',
           dashStyle: 'Dot',
-          width: 2
-        }
-      ]
+          width: 2,
+        },
+      ],
     },
     plotOptions: {
       column: {
@@ -242,13 +242,13 @@ export class StatisticsMonthChartComponent implements OnInit {
               const year = event.point.options.year;
 
               this.router.navigate([url], {
-                queryParams: { category: 'month', type, year, month }
+                queryParams: { category: 'month', type, year, month },
               });
-            }
-          }
-        }
-      }
-    }
+            },
+          },
+        },
+      },
+    },
   };
 
   constructor(
@@ -257,13 +257,13 @@ export class StatisticsMonthChartComponent implements OnInit {
     private statisticsService: StatisticsService,
     private dateService: DateService,
     private decimalPipe: DecimalPipe,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
   ) {
     Highcharts.setOptions({
       lang: {
         decimalPoint: '.',
-        thousandsSep: ','
-      }
+        thousandsSep: ',',
+      },
     });
   }
 
@@ -303,13 +303,13 @@ export class StatisticsMonthChartComponent implements OnInit {
           incomings[summary.month - 1] = {
             y: summary.incoming,
             url: '/statistics/month/details',
-            year
+            year,
           };
 
           outgoings[summary.month - 1] = {
             y: -summary.outgoing,
             url: '/statistics/month/details',
-            year
+            year,
           };
         });
       }
@@ -323,18 +323,18 @@ export class StatisticsMonthChartComponent implements OnInit {
               id: incomingsId,
               name: 'Incomings',
               data: incomings,
-              type: 'column'
+              type: 'column',
             },
             {
               id: outgoingsId,
               name: 'Outgoings',
               data: outgoings,
-              type: 'column'
-            }
-          ]
+              type: 'column',
+            },
+          ],
         },
         true,
-        true
+        true,
       );
 
       if (this.showRendererText) {
@@ -398,7 +398,7 @@ export class StatisticsMonthChartComponent implements OnInit {
       this.rendererText = this.chart.renderer.text(text, x, 25).css({
         fontSize: '18px',
         color: this.difference !== undefined ? (isDifferencePositive ? green : red) : gray,
-        border: '1px'
+        border: '1px',
       });
 
       const bbox = this.rendererText.add().getBBox();
@@ -407,7 +407,7 @@ export class StatisticsMonthChartComponent implements OnInit {
         .rect(x - 5, bbox.y - 5, bbox.width + 10, bbox.height + 5, 5)
         .attr({
           stroke: 'gray',
-          'stroke-width': 0.5
+          'stroke-width': 0.5,
         });
 
       this.rendererRect.add();
@@ -474,7 +474,7 @@ export class StatisticsMonthChartComponent implements OnInit {
   private loadDifference() {
     forkJoin([
       this.turnoversService.loadTurnoversYearSum(true, this.date.year()),
-      this.turnoversService.loadTurnoversYearSum(false, this.date.year())
+      this.turnoversService.loadTurnoversYearSum(false, this.date.year()),
     ]).subscribe((responseList) => {
       const hasYearTurnovers = responseList[0] !== null || responseList[1] !== null;
 
