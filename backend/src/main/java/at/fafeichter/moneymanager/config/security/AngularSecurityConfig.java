@@ -40,6 +40,7 @@ public class AngularSecurityConfig {
 					"/index.html",
 					"/favicon.ico",
 					"/images/**",
+					"/media/**",
 					"/*.js",
 					"/*.css")
 				.permitAll()
