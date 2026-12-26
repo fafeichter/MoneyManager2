@@ -53,8 +53,8 @@
         <version>2.0.2</version>
         <configuration>
           <workingDirectory>./</workingDirectory>
-          <nodeVersion>v26.9.0</nodeVersion>
-          <npmVersion>11.19.1</npmVersion>
+          <nodeVersion>v26.15.1</nodeVersion>
+          <npmVersion>12.2.3</npmVersion>
           <skip>${skipFrontendBuild}</skip>
         </configuration>
         <executions>
