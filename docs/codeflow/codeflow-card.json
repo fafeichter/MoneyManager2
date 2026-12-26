@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "runs": [
+    {
+      "at": "2026-12-26T22:53:49.512Z",
+      "sha": "42947324c521c3b7303d9d36fccbee5677ac6f5a",
+      "pr": null,
+      "actor": "fafeichter",
+      "files": 344,
+      "functions": 143,
+      "loc": 11502,
+      "languages": 20,
+      "topLanguages": [
+        {
+          "ext": "ts",
+          "pct": 38,
+          "lines": 4405
+        },
+        {
+          "ext": "java",
+          "pct": 37,
+          "lines": 4276
+        },
+        {
+          "ext": "html",
+          "pct": 8,
+          "lines": 867
+        },
+        {
+          "ext": "json",
+          "pct": 6,
+          "lines": 655
+        },
+        {
+          "ext": "scss",
+          "pct": 2,
+          "lines": 254
+        }
+      ],
+      "dead": 0,
+      "deadPct": 0,
+      "circular": 1,
+      "godObjects": 0,
+      "avgCoupling": 0.1,
+      "securityIssues": 1,
+      "patterns": 4,
+      "duplicates": 11,
+      "layerViolations": 2,
+      "connections": 41,
+      "avgFnLines": 11.6,
+      "longestFn": 16,
+      "testFiles": 1,
+      "testRatio": 0.3,
+      "topFolders": [
+        {
+          "name": "frontend",
+          "count": 223
+        },
+        {
+          "name": "backend",
+          "count": 97
+        },
+        {
+          "name": "root",
+          "count": 13
+        },
+        {
+          "name": ".run",
+          "count": 6
+        },
+        {
+          "name": "mysql",
+          "count": 3
+        }
+      ],
+      "folders": 5,
+      "grade": "A",
+      "score": 90,
+      "topBlast": {
+        "path": "backend/src/main/java/at/fafeichter/moneymanager/config/app/ModelMapperConfig.java",
+        "direct": 4,
+        "transitive": 9,
+        "total": 13
+      },
+      "fragility": [
+        {
+          "path": "backend/src/main/java/at/fafeichter/moneymanager/config/app/ModelMapperConfig.java",
+          "direct": 4,
+          "transitive": 9,
+          "total": 13
+        },
+        {
+          "path": "backend/src/main/java/at/fafeichter/moneymanager/model/tenant/TenantContextAccessor.java",
+          "direct": 6,
+          "transitive": 7,
+          "total": 13
+        },
+        {
+          "path": "backend/src/main/java/at/fafeichter/moneymanager/model/tenant/TenantContextHolder.java",
+          "direct": 5,
+          "transitive": 5,
+          "total": 10
+        }
+      ]
+    }
+  ]
+}
