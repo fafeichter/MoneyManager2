@@ -1,0 +1,56 @@
+<lib-content>
+  <lib-row>
+    <lib-column [width]="9">
+      <lib-card>
+        <lib-card-header>
+          Import Turnovers from ELBA
+        </lib-card-header>
+        <lib-form (submitEvent)="onSubmit()" [formGroup]="formGroup">
+          <lib-card-body>
+            <lib-form-group>
+              <lib-input-file-upload
+                (change)="onFileChanged($event)"
+                [formGroup]="formGroup"
+                [hasError]="form.csv.errors != null"
+                fieldName="csv">
+              </lib-input-file-upload>
+              <lib-form-field-errors [showIf]="formGroup.invalid">
+                <lib-form-field-error [showIf]="form.csv.invalid && form.csv.errors.size">
+                  must not be empty
+                </lib-form-field-error>
+                <lib-form-field-error [showIf]="form.csv.invalid && form.csv.errors.type">
+                  must be of type *.csv
+                </lib-form-field-error>
+              </lib-form-field-errors>
+            </lib-form-group>
+          </lib-card-body>
+          <lib-card-footer>
+            <lib-submit-button
+              [disabled]="loading || formGroup.invalid || !fileUploadInitialized"
+              [loading]="loading"
+              type="primary">
+              Import CSV
+            </lib-submit-button>
+          </lib-card-footer>
+        </lib-form>
+      </lib-card>
+      <lib-row>
+        <lib-column [width]="3" device="sm">
+          @if (importSummary) {
+            <div>
+              <lib-alert type="success">
+                Imported: {{ importSummary.countImported }}
+              </lib-alert>
+              <lib-alert type="warning">
+                Exceptions: {{ importSummary.countExceptions }}
+              </lib-alert>
+              <lib-alert type="warning">
+                Duplicates: {{ importSummary.countDuplicates }}
+              </lib-alert>
+            </div>
+          }
+        </lib-column>
+      </lib-row>
+    </lib-column>
+  </lib-row>
+</lib-content>

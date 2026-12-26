@@ -1,0 +1,11 @@
+<div class="card-header bg-{{background}}">
+  <h3 class="card-title">
+    <ng-content></ng-content>
+  </h3>
+  <div class="spacer"></div>
+  <lib-card-tools [showIf]="showClose || showCollapse || showMaximize">
+    <lib-card-tools-collapse [showIf]="showCollapse"></lib-card-tools-collapse>
+    <lib-card-tools-maximize (click)="maximize()" [showIf]="showMaximize"></lib-card-tools-maximize>
+    <lib-card-tools-close [showIf]="showClose"></lib-card-tools-close>
+  </lib-card-tools>
+</div>

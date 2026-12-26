@@ -1,0 +1,20 @@
+<lib-content>
+  <lib-row>
+    <lib-column device="sm">
+      <lib-card>
+        <lib-card-header>
+          <lib-card-title>
+            {{ (month != null ? month.toDate() : null) | date:'MMMM' }} {{ year }}
+            <a [queryParams]="{year: year}" routerLink="/statistics/{{category}}">← Go back</a>
+          </lib-card-title>
+        </lib-card-header>
+        <lib-card-body id="cardBody">
+          <highcharts-chart
+            (chartInstance)="createChartInstance($event)"
+            [options]="chartOptions"
+            class="w-100 d-block"></highcharts-chart>
+        </lib-card-body>
+      </lib-card>
+    </lib-column>
+  </lib-row>
+</lib-content>

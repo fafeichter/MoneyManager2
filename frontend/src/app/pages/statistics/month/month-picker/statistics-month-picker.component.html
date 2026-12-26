@@ -1,0 +1,9 @@
+<lib-card>
+  <lib-card-body>
+    <lib-datetimepicker (dpChange)="emitMonthChangedEvent()"
+                        [(ngModel)]="date"
+                        [mode]="'inline'"
+                        [options]="options">
+    </lib-datetimepicker>
+  </lib-card-body>
+</lib-card>

@@ -1,0 +1,11 @@
+<ng-container>
+  @for (data of table.data; track table.rowTrackBy($index, data)) {
+    <tr (click)="rowClick.emit($event)">
+      @for (template of table.dataTemplates; track table.rowTrackBy(columnIndex, template); let columnIndex = $index) {
+        <td class="{{table.headers[columnIndex].classes.join(' ')}}">
+          <ng-container *ngTemplateOutlet="template; context: {$implicit: data}"></ng-container>
+        </td>
+      }
+    </tr>
+  }
+</ng-container>

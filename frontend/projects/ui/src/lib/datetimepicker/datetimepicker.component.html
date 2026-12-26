@@ -1,0 +1,20 @@
+<div>
+  <!-- Input Field only -->
+  <input [placeholder]="placeholder" [readOnly]="readOnly" class="form-control"
+         id="datetimepicker-input" type="text"/>
+
+  <!-- Input with Icon -->
+  <div class="input-group date" id="datetimepicker-input-group">
+    <input (click)="showWidget()" [placeholder]="placeholder" [readOnly]="readOnly" class="form-control"
+           type="text"/>
+    <!-- Icon -->
+    <span class="input-group-append input-group-addon">
+      <span class="input-group-text">
+        <fa-icon [icon]="groupIcon"></fa-icon>
+      </span>
+    </span>
+  </div>
+
+  <!-- Inline -->
+  <div id="datetimepicker-inline"></div>
+</div>

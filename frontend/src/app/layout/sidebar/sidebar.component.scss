@@ -1,0 +1,16 @@
+$primary: #007faf;
+
+[class*=sidebar-dark-] {
+  background-color: #222D32EF;
+
+  .nav-sidebar > .nav-item {
+    &.menu-open:not(:hover) > .nav-link:not(.active):not(:hover) {
+      color: #C2C7D0;
+      background-color: transparent;
+    }
+
+    > .nav-link.active {
+      background-color: $primary !important;
+    }
+  }
+}

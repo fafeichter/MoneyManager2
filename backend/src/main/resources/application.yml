@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: moneymanager
+  profiles:
+    active: dev
+  threads:
+    virtual:
+      enabled: true
+  web:
+    resources:
+      add-mappings: false
+turnovers:
+  outgoings:
+    month:
+      goal: 900

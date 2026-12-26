@@ -1,0 +1,50 @@
+﻿<lib-content>
+  <lib-row>
+    <lib-column [width]="9" device="sm">
+      <app-statistics-month-chart (chartReady)="onChartReady()"
+                                  [showCredits]="true"
+                                  [showFooter]="false"
+                                  [showRendererText]="false">>
+      </app-statistics-month-chart>
+    </lib-column>
+    <lib-column [width]="3" device="sm">
+      <lib-card [outline]="true">
+        <lib-card-header background="light">
+          Month Progress
+        </lib-card-header>
+        <lib-card-body>
+          <div class="float-left">
+            {{ startOfMonth | date: 'dd. MMMM' }}
+          </div>
+          <div class="progress-bar-wrapper">
+            <div class="progress bg-x11-gray progress-bar-primary">
+              <div [style.width.%]="currentDayPercent"
+                   class="progress-bar progress-bar-striped progress-bar-secondary bg-gray"></div>
+            </div>
+          </div>
+          <div class="float-right">
+            {{ endOfMonth | date: 'dd. MMMM' }}
+          </div>
+        </lib-card-body>
+      </lib-card>
+      <a [queryParams]="{category: 'month', type: 'outgoing', year: now | date: 'yyyy', month: now | date: 'M'}"
+         class="text-decoration-none" routerLink="/statistics/month/details">
+        <lib-small-box background="danger">
+          <lib-small-box-content>
+            <lib-small-box-number classes="small-box-outgoings-number">
+              @if (outgoingsSumOfCurrentMonth) {
+                {{ outgoingsSumOfCurrentMonth }} €
+              } @else {
+                {{ nullValuePlaceholder }}
+              }
+            </lib-small-box-number>
+            <lib-small-box-text>
+              {{ now | date: 'MMMM y' }}
+            </lib-small-box-text>
+          </lib-small-box-content>
+          <lib-small-box-icon icon="fas fa-euro-sign"></lib-small-box-icon>
+        </lib-small-box>
+      </a>
+    </lib-column>
+  </lib-row>
+</lib-content>

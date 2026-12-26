@@ -1,0 +1,17 @@
+<lib-content (window:resize)="initOrRepositionRendererText()">
+  <lib-row>
+    <lib-column [width]="9" device="sm">
+      <lib-card>
+        <lib-card-header id="headerOne">
+          <lib-card-title>
+            {{ from }} - {{ to }}
+          </lib-card-title>
+        </lib-card-header>
+        <lib-card-body class="invisible" id="cardBody">
+          <highcharts-chart (chartInstance)="createChartInstance($event)"
+                            [options]="chartOptions" class="w-100 d-block"></highcharts-chart>
+        </lib-card-body>
+      </lib-card>
+    </lib-column>
+  </lib-row>
+</lib-content>

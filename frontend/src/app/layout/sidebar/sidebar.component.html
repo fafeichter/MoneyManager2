@@ -1,0 +1,142 @@
+<aside class="main-sidebar sidebar-dark-primary elevation-4">
+  <a (click)="handleClickOnNavItem()" class="brand-link" href="/" routerLink="/">
+    <img [src]="imageLogoSrc" alt="Money-Manager 2 Logo" class="brand-image elevation-3">
+    <span class="brand-text font-weight-light">Money-Manager 2</span>
+  </a>
+  <div
+    class="sidebar os-host os-theme-light os-host-overflow os-host-overflow-y os-host-resize-disabled os-host-transition os-host-scrollbar-horizontal-hidden">
+    <!-- never reformat the next line!!! -->
+    <div class="os-resize-observer-host">
+      <div class="os-resize-observer observed"></div>
+    </div>
+    <div class="os-size-auto-observer">
+      <div class="os-resize-observer observed"></div>
+    </div>
+    <div class="os-content-glue">
+    </div>
+    <div class="os-padding">
+      <div class="os-viewport os-viewport-native-scrollbars-invisible">
+        <div class="os-content">
+          <nav class="mt-2">
+            <ul class="nav nav-pills nav-sidebar flex-column" data-accordion="false" data-widget="treeview"
+                role="menu">
+              <li class="nav-item">
+                <a (click)="handleClickOnNavItem()" class="nav-link" routerLink="/dashboard"
+                   routerLinkActive="active">
+                  <i class="nav-icon fas fa-tachometer-alt"></i>
+                  <p>Dashboard</p>
+                </a>
+              </li>
+              <li #statistics class="nav-item has-treeview" id="nav-item-statistics">
+                <a (click)="handleClickOnTreeViewNavItem(); redirectToMonthStatistics()"
+                   [ngClass]="{'active': yearActive.isActive || monthActive.isActive || totalActive.isActive}"
+                   class="nav-link"
+                   href="#">
+                  <i class="nav-icon fas fa-chart-pie"></i>
+                  <p>Statistics</p>
+                  <i class="fas fa-angle-left right"></i>
+                </a>
+                <ul class="nav nav-treeview">
+                  <li class="nav-item">
+                    <a #monthActive="routerLinkActive" (click)="handleClickOnTreeViewNavItem()"
+                       class="nav-link ml-3"
+                       routerLink="/statistics/month"
+                       routerLinkActive="active">
+                      <i class="far fa-circle nav-icon"></i>
+                      <p>Month</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a #yearActive="routerLinkActive" (click)="handleClickOnTreeViewNavItem()"
+                       class="nav-link ml-3"
+                       routerLink="/statistics/year"
+                       routerLinkActive="active">
+                      <i class="far fa-circle nav-icon"></i>
+                      <p>Year</p>
+                    </a>
+                  </li>
+                  <li class="nav-item">
+                    <a #totalActive="routerLinkActive" (click)="handleClickOnTreeViewNavItem()"
+                       class="nav-link ml-3"
+                       routerLink="/statistics/total"
+                       routerLinkActive="active">
+                      <i class="far fa-circle nav-icon"></i>
+                      <p>Total</p>
+                    </a>
+                  </li>
+                </ul>
+              </li>
+              <li class="nav-item">
+                <a (click)="handleClickOnNavItem()" class="nav-link" routerLink="/turnovers"
+                   routerLinkActive="active">
+                  <i class="nav-icon fas fa-search-dollar"></i>
+                  <p>Turnovers</p>
+                </a>
+              </li>
+              <li class="nav-header">TODO</li>
+              <li class="nav-item">
+                <a (click)="handleClickOnNavItem()" class="nav-link" routerLink="/import"
+                   routerLinkActive="active">
+                  <i class="nav-icon fas fa-file-csv"></i>
+                  <p>
+                    Import
+                    @if (showImportTodo) {
+                      <span class="right badge badge-danger">TO DO</span>
+                    }
+                  </p>
+                </a>
+              </li>
+              <li class="nav-header">SETTINGS</li>
+              <li class="nav-item">
+                <a (click)="handleClickOnNavItem()" class="nav-link" routerLink="/importExceptions"
+                   routerLinkActive="active">
+                  <i class="nav-icon fas fa-eye-slash"></i>
+                  <p>Import Exceptions</p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a (click)="handleClickOnNavItem()" class="nav-link" routerLink="/descriptionFields"
+                   routerLinkActive="active">
+                  <i class="nav-icon fas fa-tools"></i>
+                  <p>Description Fields</p>
+                </a>
+              </li>
+              <li class="nav-header">LINKS</li>
+              <li class="nav-item">
+                <a (click)="handleClickOnNavItem()" class="nav-link" href="{{elbaGiroAccountUrl}}"
+                   target="_blank">
+                  <i class="nav-icon fas fa-university"></i>
+                  <p>
+                    Mein ELBA
+                    <i class="fas fa-external-link-alt external-link-icon"></i>
+                  </p>
+                </a>
+              </li>
+              <li class="nav-item">
+                <a (click)="handleClickOnNavItem()" class="nav-link" href="{{phpMyAdminUrl}}"
+                   target="_blank">
+                  <i class="nav-icon fas fa-database"></i>
+                  <p>
+                    Export
+                    <i class="fas fa-external-link-alt external-link-icon"></i>
+                  </p>
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="os-scrollbar os-scrollbar-horizontal os-scrollbar-unusable os-scrollbar-auto-hidden">
+      <div class="os-scrollbar-track">
+        <div class="os-scrollbar-handle"></div>
+      </div>
+    </div>
+    <div class="os-scrollbar os-scrollbar-vertical os-scrollbar-auto-hidden">
+      <div class="os-scrollbar-track">
+        <div class="os-scrollbar-handle"></div>
+      </div>
+    </div>
+    <div class="os-scrollbar-corner"></div>
+  </div>
+</aside>

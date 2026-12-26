@@ -1,0 +1,32 @@
+package at.fafeichter.moneymanager.service.turnovers;
+
+import jakarta.annotation.PostConstruct;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.PersistenceUnit;
+import lombok.RequiredArgsConstructor;
+import org.hibernate.event.service.spi.EventListenerRegistry;
+import org.hibernate.event.spi.EventType;
+import org.hibernate.internal.SessionFactoryImpl;
+import org.springframework.stereotype.Component;
+
+/**
+ * @author Fabian Feichter
+ */
+@Component
+@RequiredArgsConstructor
+public class DescriptionHibernateListenerRegistrator {
+
+	private final DescriptionPreInsertUpdateListener descriptionPreInsertUpdateListener;
+	@PersistenceUnit
+	private EntityManagerFactory emf;
+
+	@PostConstruct
+	protected void init() {
+		SessionFactoryImpl sessionFactory = emf.unwrap(SessionFactoryImpl.class);
+		EventListenerRegistry registry = sessionFactory.getServiceRegistry().getService(EventListenerRegistry.class);
+		assert registry != null;
+
+		registry.getEventListenerGroup(EventType.PRE_INSERT).appendListener(descriptionPreInsertUpdateListener);
+		registry.getEventListenerGroup(EventType.PRE_UPDATE).appendListener(descriptionPreInsertUpdateListener);
+	}
+}

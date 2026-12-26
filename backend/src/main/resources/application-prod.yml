@@ -1,0 +1,12 @@
+spring:
+  main:
+    banner-mode: 'off'
+  datasource:
+    url: "<must be set via environment variable>"
+    username: "<must be set via environment variable>"
+    password: "<must be set via environment variable>"
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: "<must be set via environment variable>"

@@ -1,0 +1,9 @@
+<ng-container>
+  <tr>
+    @for (template of table.headerTemplates; track table.rowTrackBy(rowIndex, template); let rowIndex = $index) {
+      <th class="{{table.headers[rowIndex].classes.join(' ')}}">
+        <ng-container *ngTemplateOutlet="template;"></ng-container>
+      </th>
+    }
+  </tr>
+</ng-container>

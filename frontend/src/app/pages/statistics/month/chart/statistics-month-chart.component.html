@@ -1,0 +1,87 @@
+<lib-card [outline]="false" color="lightblue">
+  <lib-card-header background="light" id="headerOne">
+    <lib-card-title>
+      <i class="fas fa-chart-pie mr-1"></i>
+      {{ year }}
+    </lib-card-title>
+  </lib-card-header>
+  <lib-card-body class="invisible" id="cardBody">
+    <highcharts-chart (chartInstance)="createChartInstance($event)"
+                      [options]="chartOptions" class="w-100 d-block"></highcharts-chart>
+  </lib-card-body>
+  @if (showFooter) {
+    <lib-card-footer>
+      <lib-row>
+        <lib-column [width]="3" device="sm">
+          <lib-description-block classes="border-right">
+            <lib-description-header classes="header mb-1">
+              @if (statistic !== null) {
+                <span [attr.title]="avgOutgoingsPerMonthHoverText" class="text-danger" data-html="true"
+                      data-toggle="tooltip" id="avgOutgoingsPerMonth">
+                  {{ statistic.avgOutgoingsPerMonth | number: '1.2-2' }} €
+                </span>
+              } @else {
+                {{ nullValuePlaceholder }}
+              }
+            </lib-description-header>
+            <lib-description-text classes="text">
+              avg outgoings/month
+            </lib-description-text>
+          </lib-description-block>
+        </lib-column>
+
+        <lib-column [width]="3" device="sm">
+          <lib-description-block classes="border-right">
+            <lib-description-header classes="header mb-1">
+              @if (statistic !== null) {
+                <span [attr.title]="avgIncomingsPerMonthHoverText" class="text-success" data-html="true"
+                      data-toggle="tooltip" id="avgIncomingsPerMonth">
+                  @if (statistic.avgProfitPerMonth > 0) {
+                    <span>+</span>
+                  }
+                  {{ statistic.avgIncomingsPerMonth | number: '1.2-2' }} €
+                </span>
+              } @else {
+                {{ nullValuePlaceholder }}
+              }
+            </lib-description-header>
+            <lib-description-text classes="text">
+              avg incomings/month
+            </lib-description-text>
+          </lib-description-block>
+        </lib-column>
+
+        <lib-column [width]="3" device="sm">
+          <lib-description-block classes="border-right">
+            <lib-description-header classes="header mb-1">
+              @if (statistic !== null) {
+                {{ statistic.countTurnovers }}
+              } @else {
+                {{ nullValuePlaceholder }}
+              }
+            </lib-description-header>
+            <lib-description-text classes="text">
+              count turnovers
+            </lib-description-text>
+          </lib-description-block>
+        </lib-column>
+
+        <lib-column [width]="3" device="sm">
+          <lib-description-block>
+            <lib-description-header classes="header mb-1">
+              @if (statistic !== null) {
+                {{ statistic.avgCountOutgoingsPerMonth }}
+              } @else {
+                {{ nullValuePlaceholder }}
+              }
+            </lib-description-header>
+            <lib-description-text classes="text">
+              avg count outgoings/month
+            </lib-description-text>
+          </lib-description-block>
+        </lib-column>
+
+      </lib-row>
+    </lib-card-footer>
+  }
+</lib-card>

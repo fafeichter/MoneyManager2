@@ -1,0 +1,8 @@
+<div class="card bg-{{background}} card-{{color}} {{outline ? 'card-outline' : ''}}">
+  <ng-content></ng-content>
+  @if (loading) {
+    <div class="overlay">
+      <i class="fas fa-2x fa-sync-alt fa-spin"></i>
+    </div>
+  }
+</div>

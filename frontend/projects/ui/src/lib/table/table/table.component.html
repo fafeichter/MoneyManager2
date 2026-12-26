@@ -1,0 +1,6 @@
+<div class="table-responsive">
+  <table [id]="id" [ngClass]="classes" role="grid">
+    <thead class="ui-table-tbody" libTableHeader></thead>
+    <tbody (rowClick)="rowClick.emit($event)" class="ui-table-tbody" libTableBody></tbody>
+  </table>
+</div>

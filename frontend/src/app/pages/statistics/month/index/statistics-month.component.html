@@ -1,0 +1,10 @@
+<lib-content (window:resize)="initOrRepositionRendererText()">
+  <lib-row>
+    <lib-column [width]="9" device="sm">
+      <app-statistics-month-chart (chartReady)="onChartReady()"></app-statistics-month-chart>
+    </lib-column>
+    <lib-column [width]="3" device="sm">
+      <app-statistics-month-picker (monthChanged)="yearChanged($event)"></app-statistics-month-picker>
+    </lib-column>
+  </lib-row>
+</lib-content>

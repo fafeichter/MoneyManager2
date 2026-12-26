@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    url: jdbc:tc:mysql:26.10:////moneymanager2?TC_MY_CNF=mysql
+  sql:
+    init:
+      mode: always

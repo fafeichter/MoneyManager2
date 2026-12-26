@@ -1,0 +1,10 @@
+/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/scss/functions";
+@import "bootstrap/scss/bootstrap";
+
+@import "admin-lte/build/scss/adminlte.raw";
+@import "admin-lte/build/scss/table";
+
+@import "styles/adminlte";
+@import "styles/layout";
+@import "styles/app";

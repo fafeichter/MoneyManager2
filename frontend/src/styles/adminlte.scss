@@ -1,0 +1,17 @@
+$primary: #007faf;
+
+a {
+  color: $primary;
+
+  &:hover {
+    color: #014c8c;
+  }
+}
+
+.brand-image {
+  opacity: .8;
+}
+
+.bootstrap-datetimepicker-widget table td span.active {
+  color: $primary;
+}

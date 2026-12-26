@@ -1,0 +1,6 @@
+<button [disabled]="disabled" class="btn {{type ? 'btn-' + type: ''}} {{classes}}" type="submit">
+  @if (loading) {
+    <span class="spinner-border spinner-border-sm mr-1"></span>
+  }
+  <ng-content></ng-content>
+</button>

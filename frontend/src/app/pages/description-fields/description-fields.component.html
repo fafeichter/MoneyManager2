@@ -1,0 +1,39 @@
+<lib-content>
+  <lib-row>
+    <lib-column [width]="9">
+      <lib-card [loading]="loading">
+        <lib-card-body>
+          <lib-row>
+            <lib-column [width]="12" device="sm">
+              <lib-table [data]="descriptionFields" [headers]="headers" [isDataTable]="true">
+                <ng-template header>
+                  Value
+                </ng-template>
+                <ng-template header>
+                  Created At
+                </ng-template>
+                <ng-template header>
+                  Updated At
+                </ng-template>
+                <ng-template cell let-descriptionField>
+                  {{ descriptionField.value }}
+                </ng-template>
+                <ng-template cell let-descriptionField>
+                  {{ descriptionField.createdAt | date:dateFormatting.DATE_AND_TIME_AND_SECONDS || '-' }}
+                </ng-template>
+                <ng-template cell let-descriptionField>
+                  {{ descriptionField.updatedAt ? (descriptionField.updatedAt  | date:dateFormatting.DATE_AND_TIME_AND_SECONDS) : '-' }}
+                </ng-template>
+              </lib-table>
+            </lib-column>
+          </lib-row>
+        </lib-card-body>
+      </lib-card>
+    </lib-column>
+    <lib-column [width]="3">
+      <button class="btn btn-block btn-outline-info btn-sm" type="button">
+        <i class="fas fa-plus"></i> New Description Field
+      </button>
+    </lib-column>
+  </lib-row>
+</lib-content>

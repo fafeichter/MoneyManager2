@@ -1,0 +1,25 @@
+<lib-content (window:resize)="initOrRepositionRendererText()">
+  <lib-row>
+    <lib-column [width]="9" device="sm">
+      <lib-card>
+        <lib-card-header id="headerTwo">
+          <lib-card-title>
+            {{ year$ | async }}
+          </lib-card-title>
+        </lib-card-header>
+        <lib-card-body class="invisible" id="cardBody">
+          <highcharts-chart (chartInstance)="createChartInstance($event)"
+                            [options]="chartOptions" class="w-100 d-block"></highcharts-chart>
+        </lib-card-body>
+      </lib-card>
+    </lib-column>
+    <lib-column [width]="3" device="sm">
+      <lib-card>
+        <lib-card-body>
+          <lib-datetimepicker (dpChange)="onDateChange($event)" [mode]="'inline'"
+                              [options]="options"></lib-datetimepicker>
+        </lib-card-body>
+      </lib-card>
+    </lib-column>
+  </lib-row>
+</lib-content>

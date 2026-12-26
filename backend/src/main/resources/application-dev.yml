@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/moneymanager2?serverTimezone=Europe/Vienna
+    username: moneymanager2
+    password: moneymanager2
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8000/realms/money-manager
+logging:
+  level:
+    at:
+      fafeichter:
+        moneymanager: DEBUG

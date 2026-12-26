@@ -1,0 +1,67 @@
+<lib-content>
+  <lib-row>
+    <lib-column [width]="9" device="sm">
+      <lib-card [loading]="loading">
+        <lib-card-header>
+          <lib-card-title>
+            {{ month }} {{ year }}
+          </lib-card-title>
+        </lib-card-header>
+        <lib-card-body>
+          <lib-table (rowClick)="collapseDescription($event)" [data]="turnovers" [headers]="headers">
+            <ng-template header>
+              Description
+            </ng-template>
+            <ng-template header>
+              Amount
+            </ng-template>
+            <ng-template header>
+              Date
+            </ng-template>
+            <ng-template cell let-turnover>
+              @for (group of turnover.descriptionGroups | keyvalue: asIsOrder; track group; let i = $index; let first = $first; let count = $count) {
+                @if (first) {
+                  <ng-container (click)="collapseDescription($event)">
+                    <span class="fake-link">
+                      @if (group.key !== null && group.value == null) {
+                        {{ group.key }}
+                      }
+                      @if (group.value !== null) {
+                        {{ group.value.join(" ") }}
+                      }
+                    </span>
+                    @if (count > 1) {
+                      <i [attr.aria-controls]="'collapse-' + turnover.id"
+                         [attr.data-target]="'#collapse-' + turnover.id" aria-expanded="false"
+                         class="fas fa-caret-down fa-lg" data-toggle="collapse"></i>
+                    }
+                  </ng-container>
+                } @else {
+                  <div [id]="'collapse-' + turnover.id" class="collapse">
+                    {{ group.key }}: {{ group.value.join(" ") }}<br>
+                  </div>
+                }
+              }
+            </ng-template>
+            <ng-template cell let-turnover>
+              <lib-badge [type]="turnover.amount > 0 ? 'success' : 'danger'">
+                {{ turnover.amount |currency:'EUR':'symbol':'1.2-2' }}
+              </lib-badge>
+            </ng-template>
+            <ng-template cell let-turnover>
+              {{ turnover.date | date:dateFormatting.MONTH_AND_DAY : '-' }}
+            </ng-template>
+          </lib-table>
+        </lib-card-body>
+      </lib-card>
+    </lib-column>
+    <lib-column [width]="3" device="sm">
+      <lib-card>
+        <lib-card-body>
+          <lib-datetimepicker (dpChange)="initTurnoversOfMonth()" [(ngModel)]="date" [mode]="'inline'"
+                              [options]="options"></lib-datetimepicker>
+        </lib-card-body>
+      </lib-card>
+    </lib-column>
+  </lib-row>
+</lib-content>

@@ -1,0 +1,11 @@
+<div class="custom-file">
+  <div [formGroup]="formGroup">
+    <input (change)="onFileChanged($event)"
+           [formControlName]="fieldName"
+           [id]="fieldName"
+           [ngClass]="{'is-invalid': fileUploadInitialized && hasError}"
+           class="form-control custom-file-input"
+           type="file">
+    <label [for]="fieldName" class="custom-file-label">Choose File</label>
+  </div>
+</div>

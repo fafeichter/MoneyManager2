@@ -1,0 +1,10 @@
+.fake-link {
+  color: #007faf;
+  text-decoration: none;
+  background-color: transparent;
+  cursor: pointer;
+
+  &:hover {
+    color: #014c8c;
+  }
+}
