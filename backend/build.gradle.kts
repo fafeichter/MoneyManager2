@@ -127,6 +127,7 @@ checkstyle {
 }
 
 tasks.withType<Checkstyle>().configureEach {
+	classpath = files()
 	exclude { it.file.path.contains("/build/generated/") }
 }
 

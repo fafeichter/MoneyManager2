@@ -8,6 +8,8 @@
     "watch": "npm run git &&  ng build --watch --configuration development",
     "test": "npm run git && ng test moneymanager-frontend --watch=false --coverage --reporters=default --reporters=junit --output-file=build/test-results/TEST-vitest-results.xml",
     "lint": "eslint src",
+    "prettier": "prettier --check src",
+    "fix": "eslint src --fix && prettier --write src",
     "git": "node build.info.js",
     "ui": "ng build ui --watch",
     "prod": "npm run git && ng build --configuration production --output-path dist 2>&1"
