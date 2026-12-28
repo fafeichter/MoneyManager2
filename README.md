@@ -23,6 +23,7 @@
 ![Design](https://img.shields.io/badge/design-MVC-blue?style=flat)
 
 [Intro](#money-manager-2) •
+[Code Health](#%EF%B8%8F-code-health) •
 [Tech Stack](#%EF%B8%8F-tech-stack) •
 [Security](#-security) •
 [License](#-license)
@@ -35,6 +36,12 @@ Web application for visualizing and evaluating turnovers from Raiffeisen "Mein E
 
 I decided to open-source this project to enforce better security practices, such as keeping secrets out of the
 repository.
+
+![Dashboard](docs/dashboard-demo.png)
+
+---
+
+## 📈 Code Health
 
 ![CodeFlow](docs/codeflow/codeflow-card.svg)
 
