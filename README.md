@@ -23,8 +23,8 @@
 ![Design](https://img.shields.io/badge/design-MVC-blue?style=flat)
 
 [Intro](#money-manager-2) •
-[Code Health](#%EF%B8%8F-code-health) •
-[Tech Stack](#%EF%B8%8F-tech-stack) •
+[Code Health](#-code-health) •
+[Tech Stack](#-tech-stack) •
 [Security](#-security) •
 [License](#-license)
 
@@ -47,7 +47,7 @@ repository.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠 Tech Stack
 
 - **Backend:** Java / Spring Boot
 - **Frontend:** Angular + AdminLTE
