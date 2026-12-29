@@ -1,5 +1,5 @@
 <component name="ProjectRunConfigurationManager">
-	<configuration default="false" name="runCheckstyle" type="GradleRunConfiguration" factoryName="Gradle">
+	<configuration default="false" name="checkFrontendStyle" type="GradleRunConfiguration" factoryName="Gradle">
 		<ExternalSystemSettings>
 			<option name="executionName"/>
 			<option name="externalProjectPath" value="$PROJECT_DIR$"/>
@@ -10,8 +10,8 @@
 			</option>
 			<option name="taskNames">
 				<list>
-					<option value="checkstyleMain"/>
-					<option value="checkstyleTest"/>
+					<option value="frontend:npmESLint"/>
+					<option value="frontend:npmPrettier"/>
 				</list>
 			</option>
 			<option name="vmOptions"/>
