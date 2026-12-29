@@ -15,7 +15,6 @@
     "prod": "npm run git && ng build --configuration production --output-path dist 2>&1"
   },
   "private": true,
-  "packageManager": "npm@12.2.3",
   "dependencies": {
     "@angular/common": "^22.3.4",
     "@angular/compiler": "^22.3.4",
