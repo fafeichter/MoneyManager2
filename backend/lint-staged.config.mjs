@@ -3,6 +3,7 @@ const checkstyleTasks = {
 	test: ':backend:checkstyleTest',
 };
 
+/** @type {import('lint-staged').Configuration} */
 export default {
 	'src/{main,test}/**/*.java': (files) => {
 		const tasks = Object.entries(checkstyleTasks)
