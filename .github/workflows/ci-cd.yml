@@ -111,7 +111,7 @@ jobs:
         with:
           name: backend-coverage-report
           path: backend/build/reports/jacoco/test/html/
-          retention-days: 7
+          retention-days: 1
 
   test-frontend:
     name: Run frontend tests
@@ -134,7 +134,7 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: Run frontend tests
         run: ./gradlew :frontend:npmTest
-      - name: Publish test report
+      - name: Publish rest report
         if: success() || failure()
         uses: ScalableCapital/action-surefire-report@v2
         with:
