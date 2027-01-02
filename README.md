@@ -38,6 +38,7 @@ I decided to open-source this project to enforce better security practices, such
 repository.
 
 ![Dashboard](docs/dashboard-demo.png)
+*Dashboard with sample data*
 
 ---
 
